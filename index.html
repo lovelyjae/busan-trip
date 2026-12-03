@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>부산 캡슐 여행</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+/* VOICE 아이들과 같이 보는 하루 여행표, 밝고 다정하게
+   IDEA 바닷가 공중 레일 노선도: 하루 일정이 정거장, 캡슐 캐릭터 '캡슐이'가 길잡이
+   PICTURE 노을 지는 해운대 바다 위 레일을 달리는 캡슐 셋과 2층버스 그림 띠
+   COLOUR 바다 파랑 #1565c0 바탕 띠, 모래 #fff6e5, 캡슐 노랑 #ffc83d·빨강 #ff5a4e·하늘 #5ec8f2
+   TYPE Jua(제목·시간) + Gowun Dodum(본문)
+   LAYOUT 위에 제목과 그림 띠, 아래 큰 시간이 걸린 정거장 목록 한 줄, 그 아래 준비물·연락처 */
+:root{color-scheme:light dark;--bg:light-dark(#fff6e5,#0d1b2e);--ink:light-dark(#14233a,#f3efe6);--soft:light-dark(#5b6678,#a9b4c6);--card:light-dark(#ffffff,#15263f);--line:light-dark(#e8dcc4,#2a3d5c);--sea:#1565c0;--yel:#ffc83d;--red:#ff5a4e;--sky:#5ec8f2;--now:light-dark(#fff1c2,#3a3216)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.t,.big{font-family:Jua,"Gowun Dodum",sans-serif;font-weight:400;letter-spacing:-.01em}
+.top{background:var(--sea);color:#fff;padding:22px max(5vw,16px) 0}
+.top .in{max-width:760px;margin:0 auto}
+.date{display:inline-block;background:var(--yel);color:#14233a;border-radius:99px;padding:3px 14px;font-family:Jua,sans-serif;font-size:17px}
+h1{font-size:clamp(34px,9vw,52px);line-height:1.05;margin:10px 0 6px;text-wrap:balance}
+.sub{margin:0;padding-bottom:16px;font-size:17px;color:#e3efff}
+.scene{display:block;width:100%;height:clamp(230px,40vw,320px);background:#f7b9a2}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(4vw,16px)}
+.hello{display:flex;gap:12px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:14px 16px;margin:-26px 0 22px;position:relative}
+.hello svg{flex:none;width:58px;height:58px}
+.hello p{margin:0;font-size:16px}
+.hello b{font-family:Jua,sans-serif;font-weight:400;font-size:19px}
+.sky{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:10px;margin:0 0 8px}
+.sk{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px 14px}
+.sk .big{font-size:26px;line-height:1.1;white-space:nowrap}
+.sk small{display:block;color:var(--soft);font-size:14px}
+.skn{font-size:14px;color:var(--soft);margin:4px 0 0}
+h2{font-size:28px;line-height:1.1;margin:30px 0 14px}
+.route{list-style:none;margin:0;padding:0;position:relative}
+.route::before{content:"";position:absolute;left:83px;top:10px;bottom:10px;width:6px;border-radius:3px;background:repeating-linear-gradient(var(--sky) 0 14px,transparent 14px 22px)}
+.st{display:grid;grid-template-columns:70px 32px minmax(0,1fr);gap:0 10px;padding:10px 8px;border-radius:18px;align-items:start}
+.st .tm{font-family:Jua,sans-serif;font-size:22px;line-height:1.15;text-align:right;white-space:nowrap;padding-top:2px}
+.st .tm small{display:block;font-size:13px;color:var(--soft);font-family:"Gowun Dodum",sans-serif}
+.st .dot{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;border:3px solid var(--bg);position:relative;z-index:1}
+.st .dot svg{width:18px;height:18px}
+.st .t{font-size:21px;line-height:1.2;margin:2px 0 2px}
+.st p{margin:2px 0;color:var(--ink)}
+.st .kid{display:inline-block;margin-top:6px;background:var(--card);border:2px dashed var(--line);border-radius:14px;padding:4px 10px;font-size:15px}
+.st.key{background:var(--card);border:2px solid var(--yel)}
+.st.now{background:var(--now);outline:3px solid var(--red)}
+.st.now .t::after{content:" 지금 여기!";color:var(--red);font-size:16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:14px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:16px 18px}
+.card h3{font-family:Jua,sans-serif;font-weight:400;font-size:21px;margin:0 0 8px}
+.card ul{margin:0;padding-left:1.1em}
+.card li{margin:4px 0}
+.price{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding:6px 0}
+.price b{white-space:nowrap}
+.chk{list-style:none;padding:0!important}
+.chk label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+.chk input{width:24px;height:24px;accent-color:var(--red);flex:none}
+.chk input:checked+span{text-decoration:line-through;color:var(--soft)}
+.planb{background:var(--sea);color:#fff;border:0}
+.planb a{color:#fff}
+.tel{font-family:Jua,sans-serif;font-size:20px;white-space:nowrap}
+a{color:var(--sea)}
+:root[data-theme=dark] a{color:var(--sky)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) a{color:var(--sky)}}
+.msg{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 14px;margin:10px 0 0;font-size:15px}
+button{font:inherit;font-family:Jua,sans-serif;font-size:17px;min-height:44px;padding:6px 18px;border-radius:99px;border:0;background:var(--red);color:#fff;cursor:pointer;margin-top:10px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.foot{color:var(--soft);font-size:13px;padding:26px 0 40px}
+#train{animation:glide 9s ease-in-out infinite alternate}
+@keyframes glide{from{transform:translateX(-36px)}to{transform:translateX(36px)}}
+@media(prefers-reduced-motion:reduce){#train{animation:none}}
+@media(max-width:600px){.st{grid-template-columns:58px 28px minmax(0,1fr);gap:0 8px;padding:10px 4px}.st .tm{font-size:19px}.st .dot{width:28px;height:28px}.route::before{left:69px}.st .t{font-size:19px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="in">
+    <span class="date">12월 4일 금요일</span>
+    <h1>캡슐이랑 부산 바다 여행</h1>
+    <p class="sub">기차 → 2층버스 → 하늘 캡슐 → 친구랑 저녁</p>
+  </div>
+</header>
+<svg class="scene" viewBox="0 0 800 320" preserveAspectRatio="xMidYMax slice" role="img" aria-label="노을 지는 해운대 바다, 공중 레일 위를 달리는 캡슐 세 대와 바닷가 길의 빨간 2층버스, 청사포 빨간·하얀 등대">
+  <defs>
+    <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#78aeea"/><stop offset=".5" stop-color="#f7b9a2"/><stop offset="1" stop-color="#ffdca8"/></linearGradient>
+    <linearGradient id="se" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f8fde"/><stop offset="1" stop-color="#1a58ad"/></linearGradient>
+    <linearGradient id="sd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7dfae"/><stop offset="1" stop-color="#eec88a"/></linearGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#fff3c4"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></radialGradient>
+    <pattern id="win" width="8" height="10" patternUnits="userSpaceOnUse"><rect x="2" y="3" width="3" height="4" fill="#ffe9a8" opacity=".75"/></pattern>
+    <g id="cl"><circle cx="0" cy="10" r="12"/><circle cx="16" cy="2" r="16"/><circle cx="34" cy="10" r="12"/><rect x="-10" y="10" width="54" height="12" rx="6"/></g>
+    <g id="bld"><rect x="12" y="98" width="30" height="104" rx="3"/><rect x="46" y="66" width="26" height="136" rx="10"/><rect x="76" y="112" width="34" height="90" rx="3"/><rect x="114" y="82" width="24" height="120" rx="3"/><rect x="142" y="124" width="40" height="78" rx="3"/><rect x="186" y="104" width="22" height="98" rx="8"/></g>
+    <g id="pil"><rect x="-6" y="0" width="12" height="76" fill="#3a4663"/><rect x="-6" y="0" width="4" height="76" fill="#56648a"/><rect x="-14" y="72" width="28" height="8" rx="3" fill="#3a4663"/></g>
+    <g id="rock"><ellipse cx="0" cy="0" rx="34" ry="12" fill="#55607e"/><ellipse cx="-8" cy="-4" rx="18" ry="6" fill="#6f7b9b"/></g>
+    <g id="pod">
+      <rect x="-32" y="-48" width="64" height="44" rx="19"/>
+      <rect x="-32" y="-17" width="64" height="13" rx="6.5" fill="#000" opacity=".16"/>
+      <rect x="-24" y="-42" width="48" height="21" rx="9" fill="#dff4ff"/>
+      <rect x="-21" y="-46" width="26" height="3.5" rx="1.75" fill="#fff" opacity=".5"/>
+      <path d="M-20 -38 L-12 -38 L-18 -25 L-22 -25Z" fill="#fff" opacity=".7"/>
+      <circle cx="-18" cy="-4" r="5" fill="#26314a"/><circle cx="18" cy="-4" r="5" fill="#26314a"/>
+      <circle cx="-18" cy="-4" r="1.8" fill="#c8cdd6"/><circle cx="18" cy="-4" r="1.8" fill="#c8cdd6"/>
+    </g>
+  </defs>
+  <rect width="800" height="320" fill="url(#sk)"/>
+  <g fill="#fff" opacity=".75"><use href="#cl" x="110" y="40"/><use href="#cl" x="330" y="26"/><use href="#cl" x="620" y="52"/></g>
+  <circle cx="470" cy="128" r="70" fill="url(#glow)"/>
+  <circle cx="470" cy="128" r="32" fill="#fff0b8"/>
+  <use href="#bld" fill="#8580b6"/>
+  <use href="#bld" fill="url(#win)"/>
+  <path d="M520 204 C560 160 620 140 680 146 C730 150 770 128 800 132 L800 206Z" fill="#9187bd"/>
+  <path d="M600 208 C650 184 720 176 800 184 L800 210Z" fill="#706ca3"/>
+  <rect y="200" width="800" height="90" fill="url(#se)"/>
+  <g fill="#ffe7a8" opacity=".8"><rect x="450" y="206" width="40" height="3" rx="1.5"/><rect x="456" y="214" width="28" height="3" rx="1.5"/><rect x="462" y="222" width="16" height="3" rx="1.5"/></g>
+  <g fill="#fff" opacity=".45"><rect x="90" y="214" width="46" height="3" rx="1.5"/><rect x="360" y="236" width="60" height="3" rx="1.5"/><rect x="520" y="246" width="38" height="3" rx="1.5"/><rect x="230" y="222" width="30" height="3" rx="1.5"/></g>
+  <rect x="566" y="211" width="96" height="7" rx="3.5" fill="#a3abc0"/>
+  <path d="M584 212 L588 172 L598 172 L602 212Z" fill="#e23b34"/><path d="M584 212 L588 172 L591 172 L588 212Z" fill="#b52a25"/>
+  <rect x="585" y="163" width="16" height="10" rx="2" fill="#fff6cf"/><path d="M583 164 L593 154 L603 164Z" fill="#26314a"/>
+  <path d="M630 212 L634 172 L644 172 L648 212Z" fill="#f4f1ea"/><rect x="632" y="186" width="14" height="6" fill="#e23b34"/>
+  <rect x="631" y="163" width="16" height="10" rx="2" fill="#fff6cf"/><path d="M629 164 L639 154 L649 164Z" fill="#26314a"/>
+  <g><use href="#rock" x="60" y="272"/><use href="#rock" x="170" y="270"/><use href="#rock" x="280" y="273"/><use href="#rock" x="390" y="270"/><use href="#rock" x="500" y="272"/><use href="#rock" x="610" y="270"/><use href="#rock" x="720" y="273"/></g>
+  <g><use href="#pil" x="60" y="190"/><use href="#pil" x="170" y="190"/><use href="#pil" x="280" y="190"/><use href="#pil" x="390" y="190"/><use href="#pil" x="500" y="190"/><use href="#pil" x="610" y="190"/><use href="#pil" x="720" y="190"/></g>
+  <rect x="0" y="178" width="800" height="13" fill="#34405c"/>
+  <rect x="0" y="176" width="800" height="3" fill="#cfd8e6"/>
+  <rect x="0" y="186" width="800" height="2" fill="#4a5677"/>
+  <g id="train">
+    <use href="#pod" x="270" y="176" fill="#ffc83d"/>
+    <g fill="#26314a"><circle cx="264" cy="145" r="4.5"/><circle cx="278" cy="147" r="3.5"/></g>
+    <use href="#pod" x="540" y="176" fill="#5ec8f2"/>
+    <g fill="#26314a"><circle cx="533" cy="145" r="4.5"/><circle cx="548" cy="145" r="4.5"/></g>
+    <g transform="translate(405,176) scale(1.4)">
+      <use href="#pod" fill="#ff5a4e"/>
+      <circle cx="-8" cy="-33" r="2.8" fill="#14233a"/><circle cx="8" cy="-33" r="2.8" fill="#14233a"/>
+      <circle cx="-7" cy="-34" r=".9" fill="#fff"/><circle cx="9" cy="-34" r=".9" fill="#fff"/>
+      <path d="M-5 -27 Q0 -23 5 -27" stroke="#14233a" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      <circle cx="-15" cy="-28" r="3" fill="#ff8f9a"/><circle cx="15" cy="-28" r="3" fill="#ff8f9a"/>
+    </g>
+  </g>
+  <rect y="282" width="800" height="18" fill="#59617d"/>
+  <g fill="#f3efe4"><rect x="40" y="290" width="40" height="3" rx="1.5"/><rect x="200" y="290" width="40" height="3" rx="1.5"/><rect x="360" y="290" width="40" height="3" rx="1.5"/><rect x="520" y="290" width="40" height="3" rx="1.5"/><rect x="680" y="290" width="40" height="3" rx="1.5"/></g>
+  <rect y="300" width="800" height="20" fill="url(#sd)"/>
+  <g transform="translate(150,214)">
+    <ellipse cx="86" cy="80" rx="86" ry="5" fill="#000" opacity=".22"/>
+    <rect x="0" y="0" width="172" height="70" rx="11" fill="#e23b34"/>
+    <rect x="0" y="52" width="172" height="18" rx="9" fill="#b52a25"/>
+    <rect x="8" y="2" width="150" height="3" rx="1.5" fill="#fff" opacity=".4"/>
+    <rect x="0" y="33" width="172" height="4" fill="#b52a25"/>
+    <g fill="#dff4ff"><rect x="10" y="9" width="26" height="18" rx="4"/><rect x="41" y="9" width="26" height="18" rx="4"/><rect x="72" y="9" width="26" height="18" rx="4"/><rect x="103" y="9" width="26" height="18" rx="4"/><rect x="134" y="9" width="30" height="18" rx="4"/><rect x="10" y="41" width="26" height="15" rx="3"/><rect x="41" y="41" width="26" height="15" rx="3"/><rect x="72" y="41" width="26" height="15" rx="3"/><rect x="150" y="40" width="16" height="18" rx="3"/></g>
+    <rect x="106" y="40" width="22" height="26" rx="3" fill="#f4efe6"/><rect x="116" y="40" width="2" height="26" fill="#c9c2b6"/>
+    <g fill="#26314a"><circle cx="23" cy="22" r="5"/><circle cx="54" cy="23" r="4"/><circle cx="85" cy="22" r="5"/><circle cx="150" cy="22" r="5"/></g>
+    <circle cx="167" cy="62" r="3.5" fill="#ffe27a"/>
+    <circle cx="36" cy="72" r="12" fill="#1d2638"/><circle cx="36" cy="72" r="4.5" fill="#c8cdd6"/>
+    <circle cx="138" cy="72" r="12" fill="#1d2638"/><circle cx="138" cy="72" r="4.5" fill="#c8cdd6"/>
+  </g>
+</svg>
+<main class="wrap">
+  <div class="hello">
+    <svg viewBox="-36 -36 72 72" aria-hidden="true"><rect x="-30" y="-26" width="60" height="52" rx="22" fill="#ff5a4e"/><rect x="-20" y="-14" width="40" height="22" rx="9" fill="#e9f7ff"/><circle cx="-8" cy="-3" r="3.2" fill="#14233a"/><circle cx="8" cy="-3" r="3.2" fill="#14233a"/><path d="M-6 3 Q0 8 6 3" stroke="#14233a" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="-15" cy="2" r="3.4" fill="#ff8f9a"/><circle cx="15" cy="2" r="3.4" fill="#ff8f9a"/></svg>
+    <p><b>안녕, 나는 캡슐이야!</b><br>오늘 저녁에 나를 타고 하늘 위로 바다를 건너가자. 그 전에 빨간 2층버스부터 타 볼까?</p>
+  </div>
+
+  <h2>내일 하늘</h2>
+  <div class="sky">
+    <div class="sk"><small>날씨</small><span class="big">맑음</span><small>8~19℃, 비 소식 없음</small></div>
+    <div class="sk"><small>해가 져요</small><span class="big">17:11</span><small>해운대 바다가 주황빛</small></div>
+    <div class="sk"><small>어둑해져요</small><span class="big">17:39</span><small>하늘이 파랗게 어두워짐</small></div>
+    <div class="sk"><small>깜깜해요</small><span class="big">18:10</span><small>불빛만 반짝</small></div>
+  </div>
+  <p class="skn">스카이캡슐은 17:30~18:00에 들어가서 30분을 타니까, 노을이 끝나고 하늘이 파랗게 어두워지다 깜깜해지는 순간을 캡슐 안에서 보게 돼요. 낮엔 포근해도 해가 지면 바닷바람이 차가우니 겉옷은 꼭 챙겨요. 토요일부터는 비 예보가 있어요.</p>
+
+  <h2>오늘의 정거장</h2>
+  <ol class="route" id="route"></ol>
+
+  <h2>준비물</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>가방에 챙겨요</h3>
+      <ul class="chk" id="chk"></ul>
+      <button type="button" id="reset">처음부터 다시 체크</button>
+    </div>
+    <div class="card">
+      <h3>표와 돈</h3>
+      <div class="price"><span>스카이캡슐 2인 탑승권<br><small>예매 완료, 31개월 아이는 무료</small></span><b>50,000원</b></div>
+      <div class="price"><span>2층버스 어른 1장<br><small>현장에서 구매</small></span><b>20,000원</b></div>
+      <div class="price"><span>2층버스 소인 1장<br><small>48개월 미만 무료는 보호자 1명당 1명</small></span><b>10,000원</b></div>
+      <div class="price"><span>택시 두 번<br><small>해운대→청사포, 미포→식당</small></span><b>짧은 거리</b></div>
+    </div>
+  </div>
+
+  <h2>버스를 놓치면</h2>
+  <div class="cards">
+    <div class="card planb">
+      <h3>15:45 버스를 타요</h3>
+      <p>해운대해수욕장 16:50 도착 → 바로 택시로 청사포. 17:30~18:00 입장에 맞출 수 있어요. 모래놀이는 건너뛰어요.</p>
+      <p>그래도 늦을 것 같으면 부산역에서 바로 택시를 타요. 청사포까지 40분쯤.</p>
+    </div>
+    <div class="card">
+      <h3>전화번호</h3>
+      <p>블루라인파크 (스카이캡슐)<br><span class="tel">051-701-5548</span></p>
+      <p>부산시티투어 (2층버스)<br><span class="tel">051-464-9898</span></p>
+      <p><a href="https://www.citytourbusan.com/ko/02course/02.php">레드라인 시간표</a> · <a href="https://www.bluelinepark.com/">블루라인파크</a></p>
+    </div>
+  </div>
+
+  <h2>친구에게 보낼 메시지</h2>
+  <div class="card">
+    <p class="msg" id="msg">해운대 달맞이길 '이너리트위드키즈'에서 보자. 예약이 안 돼서 6시 전에 먼저 가서 어른 2명, 아이 2명으로 접수해 줘. 지하 1층에 주차하면 돼. 나는 6시 반쯤 택시로 갈게. 8시에 문 닫아.</p>
+    <button type="button" id="copy">메시지 복사</button>
+    <span id="copied" role="status"></span>
+  </div>
+
+  <p class="foot">해 지는 시각은 timeanddate.com 부산 기준, 날씨는 12월 3일에 나온 예보라 내일 아침에 한 번 더 확인해요. 시간표는 부산시티투어 레드라인 공식 시간표, 스카이캡슐 정보는 블루라인파크 예매 사이트 기준이에요. 차가 막히면 버스가 늦을 수 있어요. 식당 정보는 육아 여행 사이트 글이라 가기 전에 지도 앱에서 영업시간을 확인해요.</p>
+</main>
+<script>
+{
+const C={train:"#5ec8f2",food:"#ffc83d",bus:"#ff5a4e",sand:"#f2b94b",taxi:"#ffd23f",cap:"#ff5a4e",star:"#7a6aa8",moon:"#1565c0"};
+const I={
+train:'<path d="M5 3h8a3 3 0 0 1 3 3v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a3 3 0 0 1 3-3zM4 7h10M6 17l-2 2M12 17l2 2" stroke="#14233a" stroke-width="2" fill="none" stroke-linecap="round"/>',
+food:'<path d="M2 9h14a7 7 0 0 1-14 0zM6 3v3M9 2v4M12 3v3" stroke="#14233a" stroke-width="2" fill="none" stroke-linecap="round"/>',
+bus:'<rect x="2" y="2" width="14" height="13" rx="2" stroke="#fff" stroke-width="2" fill="none"/><path d="M2 8h14M5 15v2M13 15v2" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
+sand:'<path d="M3 15h12M5 15l2-8h4l2 8M9 7V3l4 2-4 1" stroke="#14233a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+taxi:'<path d="M3 11l2-5h8l2 5v4H3zM6 3h6" stroke="#14233a" stroke-width="2" fill="none" stroke-linejoin="round"/><circle cx="6" cy="13" r="1.3" fill="#14233a"/><circle cx="12" cy="13" r="1.3" fill="#14233a"/>',
+cap:'<path d="M9 1v4" stroke="#fff" stroke-width="2"/><rect x="2" y="5" width="14" height="12" rx="5" stroke="#fff" stroke-width="2" fill="none"/><path d="M5 10h8" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
+star:'<path d="M9 2l2 5 5 .5-4 3.5 1.3 5L9 13.3 4.7 16 6 11 2 7.5 7 7z" fill="#fff"/>',
+moon:'<path d="M12 2a7 7 0 1 0 4 12A6 6 0 0 1 12 2z" fill="#fff"/>'};
+const S=[
+{h:"13:30",e:"13:40",k:"train",t:"부산역 도착",p:"기차에서 내리면 화장실부터 들러요.",kid:"칙칙폭폭, 부산에 왔다!"},
+{h:"13:40",e:"14:35",k:"food",t:"부산역 앞에서 점심",p:"정짓간 부산역점(유아의자 있음)이나 신창국밥 부산역점. 국밥에 밥 말아서 나눠 먹어요. 물과 간식도 여기서 사요.",kid:"뜨끈한 국밥 냠냠"},
+{h:"14:35",e:"14:55",k:"bus",t:"2층버스 줄 서기",p:"KTX 부산역 1층 1번 출구 → 라마다앙코르호텔 맞은편. 타기 전에 화장실 한 번 더! 버스 안에는 화장실이 없어요.",kid:"빨간 버스 오나 찾아보자"},
+{h:"14:55",e:"16:00",k:"bus",t:"레드라인 2층버스 출발",p:"부산항대교 → 광안리 15:40 → 마린시티 15:49 → 동백섬 15:53. 출발하자마자 다리로 올라가는 빙글빙글 높은 길이 있어요.",kid:"2층 앞자리에서 바다 찾기!",key:1},
+{h:"16:00",e:"16:40",k:"sand",t:"해운대해수욕장에서 내려요",p:"모래사장에서 놀고 간식 먹기. 해가 지기 전이라 아직 밝아요(해 지는 시각 17:11).",kid:"모래성 하나 만들고 가자"},
+{h:"16:40",e:"17:00",k:"taxi",t:"택시로 청사포 가기",p:"10분 남짓. 미포 쪽 오르막을 걷지 않아도 돼요.",kid:"택시 타고 슝"},
+{h:"17:00",e:"17:30",k:"star",t:"청사포 정거장에서 기다리기",p:"모바일 탑승권(알림톡)과 31개월 아이 나이 확인할 것(등본 사진)을 준비해요.",kid:"캡슐이가 오고 있어!"},
+{h:"17:30",e:"18:00",k:"cap",t:"스카이캡슐 타기 (청사포 → 미포)",p:"17:30~18:00 사이에 입장하면 순서대로 타요. 30분 동안 하늘이 파랗게 어두워지다(17:39) 깜깜해지는(18:10) 바다를 봐요. 늦어도 18:00 전에는 꼭 입장!",kid:"하늘이 까매지면 불빛 세어 보기",key:1},
+{h:"18:00",e:"18:30",k:"taxi",t:"미포 도착 → 택시로 식당",p:"달맞이길 이너리트위드키즈까지 5~10분. 친구가 먼저 가서 접수해 둬요.",kid:"이모(삼촌) 만나러 가자"},
+{h:"18:30",e:"20:00",k:"food",t:"친구랑 저녁",p:"아이들은 모래놀이·정글짐·미술놀이(세트 주문 시). 20:00에 문을 닫으니 도착하면 바로 주문해요.",kid:"놀이방에서 신나게!",key:1},
+{h:"20:00",e:"23:59",k:"moon",t:"택시로 숙소",p:"친구 차에는 카시트가 없으니 택시로 따로 가요.",kid:"오늘 정말 잘했어, 잘 자!"}];
+const route=document.getElementById('route');
+route.innerHTML=S.map((s,i)=>`<li class="st${s.key?' key':''}" data-i="${i}"><div class="tm">${s.h}</div><div class="dot" style="background:${C[s.k]}"><svg viewBox="0 0 18 18" aria-hidden="true">${I[s.k]}</svg></div><div><div class="t">${s.t}</div><p>${s.p}</p><span class="kid">${s.kid}</span></div></li>`).join('');
+const mark=()=>{const d=new Date();if(d.getFullYear()!==2026||d.getMonth()!==11||d.getDate()!==4)return;const m=d.getHours()*60+d.getMinutes();const toM=x=>{const[a,b]=x.split(':');return +a*60+ +b};route.querySelectorAll('.st').forEach(li=>{const s=S[+li.dataset.i];li.classList.toggle('now',m>=toM(s.h)&&m<toM(s.e))})};
+mark();setInterval(mark,60000);
+const items=["모바일 탑승권 알림톡 확인","31개월 아이 나이 확인할 것 (등본 사진)","물·간식 (버스 65분)","아이들 겉옷·모자 (밤바다 바람)","기저귀·물티슈","버스표 살 카드 (30,000원)","휴대폰 충전"];
+let saved={};try{saved=JSON.parse(localStorage.getItem('busan-chk')||'{}')}catch(e){}
+const chk=document.getElementById('chk');
+const drawChk=()=>{chk.innerHTML=items.map((t,i)=>`<li><label><input type="checkbox" id="c${i}"${saved[i]?' checked':''}><span>${t}</span></label></li>`).join('')};
+drawChk();
+chk.addEventListener('change',e=>{const i=e.target.id.slice(1);saved[i]=e.target.checked;try{localStorage.setItem('busan-chk',JSON.stringify(saved))}catch(err){}});
+document.getElementById('reset').addEventListener('click',()=>{saved={};try{localStorage.removeItem('busan-chk')}catch(e){}drawChk()});
+document.getElementById('copy').addEventListener('click',async()=>{const o=document.getElementById('copied');try{await navigator.clipboard.writeText(document.getElementById('msg').textContent);o.textContent=' 복사했어요'}catch(e){o.textContent=' 복사가 안 돼요. 길게 눌러 복사해 주세요'}});
+}
+</script>
+</body>
+</html>
