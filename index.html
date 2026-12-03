@@ -2,256 +2,678 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>부산 캡슐 여행</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f6272">
+<title>부산 2박 3일 가족여행 · 12.4~12.6</title>
+<meta name="description" content="2026년 12월 4일(금)~6일(일) 부산 2박 3일 가족여행 — 2층버스·스카이캡슐, 영도 숙소, 송도 해상케이블카, 결혼식, 스파해수랑.">
 <style>
-/* VOICE 아이들과 같이 보는 하루 여행표, 밝고 다정하게
-   IDEA 바닷가 공중 레일 노선도: 하루 일정이 정거장, 캡슐 캐릭터 '캡슐이'가 길잡이
-   PICTURE 노을 지는 해운대 바다 위 레일을 달리는 캡슐 셋과 2층버스 그림 띠
-   COLOUR 바다 파랑 #1565c0 바탕 띠, 모래 #fff6e5, 캡슐 노랑 #ffc83d·빨강 #ff5a4e·하늘 #5ec8f2
-   TYPE Jua(제목·시간) + Gowun Dodum(본문)
-   LAYOUT 위에 제목과 그림 띠, 아래 큰 시간이 걸린 정거장 목록 한 줄, 그 아래 준비물·연락처 */
-:root{color-scheme:light dark;--bg:light-dark(#fff6e5,#0d1b2e);--ink:light-dark(#14233a,#f3efe6);--soft:light-dark(#5b6678,#a9b4c6);--card:light-dark(#ffffff,#15263f);--line:light-dark(#e8dcc4,#2a3d5c);--sea:#1565c0;--yel:#ffc83d;--red:#ff5a4e;--sky:#5ec8f2;--now:light-dark(#fff1c2,#3a3216)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{
+  --bg:#f5f1e8; --card:#ffffff; --ink:#18212b; --sub:#6b7480; --line:#e6dfd2;
+  --sea:#0f6272; --sea-deep:#0a4653; --sea-soft:#e2f0f1; --coral:#dd6149;
+  --sand:#fff7e8; --amber:#b06a00; --amber-bg:#fff6e2; --rain:#2f6fb3; --rain-bg:#eaf2fb;
+  --yel:#ffc83d; --now:#fff1c2;
+  --shadow:0 1px 2px rgba(20,30,40,.05), 0 8px 20px -12px rgba(20,30,40,.18);
+  --r:18px;
+}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.6 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip}
-h1,h2,.t,.big{font-family:Jua,"Gowun Dodum",sans-serif;font-weight:400;letter-spacing:-.01em}
-.top{background:var(--sea);color:#fff;padding:22px max(5vw,16px) 0}
-.top .in{max-width:760px;margin:0 auto}
-.date{display:inline-block;background:var(--yel);color:#14233a;border-radius:99px;padding:3px 14px;font-family:Jua,sans-serif;font-size:17px}
-h1{font-size:clamp(34px,9vw,52px);line-height:1.05;margin:10px 0 6px;text-wrap:balance}
-.sub{margin:0;padding-bottom:16px;font-size:17px;color:#e3efff}
-.scene{display:block;width:100%;height:clamp(230px,40vw,320px);background:#f7b9a2}
-.wrap{max-width:760px;margin:0 auto;padding:0 max(4vw,16px)}
-.hello{display:flex;gap:12px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:14px 16px;margin:-26px 0 22px;position:relative}
-.hello svg{flex:none;width:58px;height:58px}
-.hello p{margin:0;font-size:16px}
-.hello b{font-family:Jua,sans-serif;font-weight:400;font-size:19px}
-.sky{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:10px;margin:0 0 8px}
-.sk{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px 14px}
-.sk .big{font-size:26px;line-height:1.1;white-space:nowrap}
-.sk small{display:block;color:var(--soft);font-size:14px}
-.skn{font-size:14px;color:var(--soft);margin:4px 0 0}
-h2{font-size:28px;line-height:1.1;margin:30px 0 14px}
-.route{list-style:none;margin:0;padding:0;position:relative}
-.route::before{content:"";position:absolute;left:83px;top:10px;bottom:10px;width:6px;border-radius:3px;background:repeating-linear-gradient(var(--sky) 0 14px,transparent 14px 22px)}
-.st{display:grid;grid-template-columns:70px 32px minmax(0,1fr);gap:0 10px;padding:10px 8px;border-radius:18px;align-items:start}
-.st .tm{font-family:Jua,sans-serif;font-size:22px;line-height:1.15;text-align:right;white-space:nowrap;padding-top:2px}
-.st .tm small{display:block;font-size:13px;color:var(--soft);font-family:"Gowun Dodum",sans-serif}
-.st .dot{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;border:3px solid var(--bg);position:relative;z-index:1}
-.st .dot svg{width:18px;height:18px}
-.st .t{font-size:21px;line-height:1.2;margin:2px 0 2px}
-.st p{margin:2px 0;color:var(--ink)}
-.st .kid{display:inline-block;margin-top:6px;background:var(--card);border:2px dashed var(--line);border-radius:14px;padding:4px 10px;font-size:15px}
-.st.key{background:var(--card);border:2px solid var(--yel)}
-.st.now{background:var(--now);outline:3px solid var(--red)}
-.st.now .t::after{content:" 지금 여기!";color:var(--red);font-size:16px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:14px}
-.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:16px 18px}
-.card h3{font-family:Jua,sans-serif;font-weight:400;font-size:21px;margin:0 0 8px}
-.card ul{margin:0;padding-left:1.1em}
-.card li{margin:4px 0}
-.price{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding:6px 0}
-.price b{white-space:nowrap}
-.chk{list-style:none;padding:0!important}
-.chk label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
-.chk input{width:24px;height:24px;accent-color:var(--red);flex:none}
-.chk input:checked+span{text-decoration:line-through;color:var(--soft)}
-.planb{background:var(--sea);color:#fff;border:0}
-.planb a{color:#fff}
-.tel{font-family:Jua,sans-serif;font-size:20px;white-space:nowrap}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.62 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+  overflow-x:hidden;
+}
+h1,h2,h3{line-height:1.28;margin:0;letter-spacing:-.02em}
+p{margin:0}
 a{color:var(--sea)}
-:root[data-theme=dark] a{color:var(--sky)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) a{color:var(--sky)}}
-.msg{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 14px;margin:10px 0 0;font-size:15px}
-button{font:inherit;font-family:Jua,sans-serif;font-size:17px;min-height:44px;padding:6px 18px;border-radius:99px;border:0;background:var(--red);color:#fff;cursor:pointer;margin-top:10px}
-button:focus-visible,input:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
-.foot{color:var(--soft);font-size:13px;padding:26px 0 40px}
+
+/* ---------- header ---------- */
+header.hero{
+  background:linear-gradient(165deg,#0f6272 0%,#0b4f5d 55%,#083d49 100%);
+  color:#fff;padding:calc(26px + env(safe-area-inset-top)) 20px 22px;
+}
+.hero-in{max-width:760px;margin:0 auto}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:4px 12px;font-size:13px;font-weight:600;letter-spacing:.01em}
+.hero h1{font-size:clamp(23px,6.2vw,31px);margin:14px 0 6px;font-weight:800}
+.hero .sub{margin:0;color:#cfe6ea;font-size:14.5px}
+.hero .sub b{color:#fff;font-weight:600}
+
+/* ---------- tabs ---------- */
+.tabs-wrap{position:sticky;top:0;z-index:30;background:rgba(245,241,232,.93);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:8px;max-width:760px;margin:0 auto;padding:10px 16px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  flex:0 0 auto;appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);
+  font:600 14.5px/1 inherit;font-family:inherit;padding:0 15px;height:38px;border-radius:99px;
+  display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap;transition:.15s;
+}
+.tab[aria-selected="true"]{background:var(--sea);border-color:var(--sea);color:#fff;box-shadow:0 4px 12px -6px rgba(15,98,114,.8)}
+.tab .dot-today{width:6px;height:6px;border-radius:50%;background:var(--coral)}
+.tab[aria-selected="true"] .dot-today{background:#ffd9cf}
+.tab:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+
+/* ---------- layout ---------- */
+main{max-width:760px;margin:0 auto;padding:18px 16px 8px}
+section[hidden],div[hidden]{display:none!important}
+
+/* ---------- weather ---------- */
+.weather{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:22px}
+.wcard{border-radius:var(--r);background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);padding:14px 16px;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
+.wcard .wi{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:var(--sand)}
+.wcard .wd{font-size:13px;color:var(--sub);font-weight:600}
+.wcard .wl{font-size:16px;font-weight:700;margin-top:1px}
+.wcard .wn{font-size:12.5px;color:var(--sub);margin-top:2px}
+.wcard .wt{font-size:17px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.wcard.sun .wi{background:#fff3d6}
+.wcard.rain{background:var(--rain-bg);border-color:#cfe0f4}
+.wcard.rain .wi{background:#dbe9fa}
+.wcard.rain .wd,.wcard.rain .wn{color:#4a6484}
+.wcard.wind{background:#eef3f8;border-color:#d5e0ec}
+
+/* ---------- day ---------- */
+.day{margin-bottom:30px;scroll-margin-top:64px}
+.day-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:0 2px 12px;flex-wrap:wrap}
+.day-head .d-day{font-size:20px;font-weight:800}
+.day-head .d-day span{color:var(--sea)}
+.day-head .d-theme{font-size:13.5px;color:var(--sub);font-weight:600}
+.day-head .d-w{font-size:13px;color:var(--sub);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px 10px}
+
+/* ---------- day 1 capsule intro ---------- */
+.scene{display:block;width:100%;height:clamp(170px,42vw,280px);background:#f7b9a2;border-radius:var(--r);margin:0 0 12px;box-shadow:var(--shadow)}
 #train{animation:glide 9s ease-in-out infinite alternate}
 @keyframes glide{from{transform:translateX(-36px)}to{transform:translateX(36px)}}
-@media(prefers-reduced-motion:reduce){#train{animation:none}}
-@media(max-width:600px){.st{grid-template-columns:58px 28px minmax(0,1fr);gap:0 8px;padding:10px 4px}.st .tm{font-size:19px}.st .dot{width:28px;height:28px}.route::before{left:69px}.st .t{font-size:19px}}
+.hello{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:13px 15px;margin:0 0 12px;box-shadow:var(--shadow)}
+.hello svg{flex:none;width:50px;height:50px}
+.hello p{font-size:14.5px}
+.hello b{font-size:16px}
+.sunset{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 8px}
+.sk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:9px 11px;box-shadow:var(--shadow)}
+.sk small{display:block;color:var(--sub);font-size:12px;line-height:1.35}
+.sk .big{display:block;font-size:21px;font-weight:800;line-height:1.2;color:var(--sea);font-variant-numeric:tabular-nums}
+.skn{font-size:13.5px;color:var(--sub);margin:0 2px 16px}
+
+/* ---------- timeline ---------- */
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:66px;top:16px;bottom:26px;width:2px;background:linear-gradient(#d9d0bf,#e8e1d3 60%,rgba(232,225,211,0))}
+.stop{display:grid;grid-template-columns:58px 1fr;column-gap:22px;padding-bottom:14px;scroll-margin-top:80px}
+.stop .tm{grid-column:1;text-align:right;padding-top:13px;font-size:14px;font-weight:800;color:var(--sea);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.stop .tm.txt{font-size:13.5px;color:var(--sub);font-weight:700;padding-top:16px}
+.stop .body{
+  grid-column:2;position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  padding:13px 15px 14px;box-shadow:var(--shadow);
+}
+.stop .body::before{
+  content:"";position:absolute;left:-20px;top:19px;width:11px;height:11px;border-radius:50%;
+  background:#fff;border:3px solid var(--sea);box-shadow:0 0 0 3px var(--bg);
+}
+.day-alert{background:var(--amber-bg);border:1px solid #f0d5a6;border-left:5px solid #d98a1f;border-radius:14px;padding:13px 15px;margin:0 2px 14px;box-shadow:var(--shadow)}
+.day-alert .ah{display:flex;align-items:center;gap:7px;font-size:15px;font-weight:800;color:#6b4405;margin-bottom:6px}
+.day-alert ul{margin:0;padding-left:17px}
+.day-alert li{font-size:13.5px;color:#6b4a10;margin:4px 0;line-height:1.55}
+.day-alert li b{color:#4d3003}
+.stop.key .body{border-color:#f0c07a;background:linear-gradient(180deg,#fffdf7,#fff)}
+.stop.key .body::before{border-color:var(--coral);background:#fff}
+.stop.now .body{background:var(--now);border:2px solid var(--coral)}
+.stop.now .body::before{background:var(--coral);border-color:var(--coral)}
+.stop.now .ttl::after{content:"지금 여기!";font-size:11.5px;font-weight:800;color:#fff;background:var(--coral);border-radius:6px;padding:2px 7px}
+.stop .ttl{font-size:16.5px;font-weight:800;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.stop .tag{font-size:11px;font-weight:700;color:#8a3b23;background:#ffe6dc;border-radius:6px;padding:2px 6px;letter-spacing:0}
+.stop .place{font-size:13.5px;color:var(--sea);font-weight:600;margin-top:3px}
+.stop .note{font-size:14px;color:#3c4652;margin-top:7px}
+.stop .kid{display:inline-block;margin-top:8px;border:1.5px dashed #e3cfa8;background:var(--sand);border-radius:12px;padding:3px 10px;font-size:13.5px;color:#6b4a10}
+.stop .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.chip{font-size:12px;font-weight:600;color:#0b5060;background:var(--sea-soft);border-radius:99px;padding:3px 9px;white-space:nowrap}
+.maps{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
+.map{
+  display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:0 12px;border-radius:99px;
+  border:1.5px solid var(--sea);color:var(--sea);font-size:13px;font-weight:700;text-decoration:none;background:#fff;
+}
+.map:active{background:var(--sea-soft)}
+.map svg{width:13px;height:13px;flex:none}
+
+/* ---------- prep ---------- */
+.prep-h{font-size:21px;font-weight:800;margin:4px 0 4px}
+.prep-sub{font-size:14px;color:var(--sub);margin-bottom:16px}
+.prep-group{font-size:15px;font-weight:800;color:var(--sea);margin:22px 2px 10px}
+.bcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:16px 17px;margin-bottom:14px}
+.bcard h3{font-size:17px;font-weight:800;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bcard h3 .when{font-size:11.5px;font-weight:700;color:#fff;background:var(--sea);border-radius:6px;padding:2px 7px}
+.bcard ul{margin:10px 0 0;padding-left:18px}
+.bcard li{font-size:14px;margin:5px 0;color:#37414d}
+.bcard li b{color:var(--ink)}
+.bcard p{font-size:14px;color:#37414d;margin-top:8px}
+.bcard .price-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;font-size:14px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.bcard .price-row:last-of-type{border-bottom:0}
+.bcard .price-row small{display:block;color:var(--sub);font-size:12.5px}
+.bcard .price-row b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.bcard .map{margin-top:12px}
+.bcard.planb{background:var(--sea);border-color:var(--sea);color:#fff}
+.bcard.planb p{color:#e2f0f1}
+.tel-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.tel-row:last-of-type{border-bottom:0}
+.tel{display:inline-flex;align-items:center;min-height:38px;padding:0 13px;border-radius:99px;background:var(--sea-soft);color:var(--sea-deep);font-weight:800;text-decoration:none;white-space:nowrap;font-variant-numeric:tabular-nums}
+.msg{background:var(--sand);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px;font-size:14.5px}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:7px;margin-top:13px;min-height:46px;padding:0 18px;border-radius:12px;background:var(--sea);color:#fff;font-weight:700;font-size:15px;text-decoration:none;width:100%;border:0;font-family:inherit;cursor:pointer}
+.cta:active{background:var(--sea-deep)}
+.copied{display:block;text-align:center;font-size:13px;color:var(--sub);margin-top:6px;min-height:1em}
+.alert{display:flex;gap:9px;background:var(--amber-bg);border:1px solid #f2ddb4;border-radius:12px;padding:11px 13px;font-size:13.5px;color:#6b4a10;margin-top:12px}
+.alert .ic{flex:none;font-size:15px}
+
+/* checklist */
+.chk-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:8px 17px 16px;margin-bottom:14px}
+.chk-card h3{font-size:16px;font-weight:800;margin:12px 0 2px}
+.chk{list-style:none;margin:0;padding:0}
+.chk li{border-bottom:1px solid #f1ece2}
+.chk li:last-child{border-bottom:0}
+.chk label{display:flex;align-items:flex-start;gap:11px;padding:11px 0;min-height:46px;cursor:pointer;font-size:14.5px}
+.chk input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--sea);border-radius:6px}
+.chk input:checked + span{color:#98a0a8;text-decoration:line-through}
+.chk small{display:block;color:var(--sub);font-size:12.5px;text-decoration:none;margin-top:2px}
+.chk input:checked + span small{color:#b3b9bf}
+.btn-reset{margin-top:14px;appearance:none;font:600 13.5px/1 inherit;font-family:inherit;height:40px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--sub);cursor:pointer}
+.done-count{font-size:12.5px;color:var(--sub);font-weight:600;margin-left:6px}
+
+/* footer */
+footer{max-width:760px;margin:6px auto 0;padding:20px 16px calc(40px + env(safe-area-inset-bottom));color:var(--sub);font-size:12.5px;line-height:1.7;border-top:1px solid var(--line)}
+footer p{margin:0 0 4px}
+
+@media (min-width:640px){
+  .weather{grid-template-columns:repeat(3,1fr)}
+  .wcard{grid-template-columns:auto 1fr;grid-template-areas:"i d" "i t";row-gap:2px}
+  .wcard .wi{grid-area:i}
+  .wcard .winfo{grid-area:d}
+  .wcard .wt{grid-area:t;font-size:16px}
+  .stop{grid-template-columns:64px 1fr;column-gap:26px}
+  .tl::before{left:74px}
+  .stop .body::before{left:-22px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<header class="top">
-  <div class="in">
-    <span class="date">12월 4일 금요일</span>
-    <h1>캡슐이랑 부산 바다 여행</h1>
-    <p class="sub">기차 → 2층버스 → 하늘 캡슐 → 친구랑 저녁</p>
+
+<header class="hero">
+  <div class="hero-in">
+    <span class="eyebrow">🗺️ 2026.12.04 금 – 12.06 일</span>
+    <h1>부산 2박 3일, 우리 가족</h1>
+    <p class="sub"><b>2층버스·스카이캡슐</b> 타고 · <b>영도 숙소</b>에서 쉬고 · <b>송도 케이블카</b> · <b>결혼식</b> 다녀와요</p>
   </div>
 </header>
-<svg class="scene" viewBox="0 0 800 320" preserveAspectRatio="xMidYMax slice" role="img" aria-label="노을 지는 해운대 바다, 공중 레일 위를 달리는 캡슐 세 대와 바닷가 길의 빨간 2층버스, 청사포 빨간·하얀 등대">
-  <defs>
-    <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#78aeea"/><stop offset=".5" stop-color="#f7b9a2"/><stop offset="1" stop-color="#ffdca8"/></linearGradient>
-    <linearGradient id="se" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f8fde"/><stop offset="1" stop-color="#1a58ad"/></linearGradient>
-    <linearGradient id="sd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7dfae"/><stop offset="1" stop-color="#eec88a"/></linearGradient>
-    <radialGradient id="glow"><stop offset="0" stop-color="#fff3c4"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></radialGradient>
-    <pattern id="win" width="8" height="10" patternUnits="userSpaceOnUse"><rect x="2" y="3" width="3" height="4" fill="#ffe9a8" opacity=".75"/></pattern>
-    <g id="cl"><circle cx="0" cy="10" r="12"/><circle cx="16" cy="2" r="16"/><circle cx="34" cy="10" r="12"/><rect x="-10" y="10" width="54" height="12" rx="6"/></g>
-    <g id="bld"><rect x="12" y="98" width="30" height="104" rx="3"/><rect x="46" y="66" width="26" height="136" rx="10"/><rect x="76" y="112" width="34" height="90" rx="3"/><rect x="114" y="82" width="24" height="120" rx="3"/><rect x="142" y="124" width="40" height="78" rx="3"/><rect x="186" y="104" width="22" height="98" rx="8"/></g>
-    <g id="pil"><rect x="-6" y="0" width="12" height="76" fill="#3a4663"/><rect x="-6" y="0" width="4" height="76" fill="#56648a"/><rect x="-14" y="72" width="28" height="8" rx="3" fill="#3a4663"/></g>
-    <g id="rock"><ellipse cx="0" cy="0" rx="34" ry="12" fill="#55607e"/><ellipse cx="-8" cy="-4" rx="18" ry="6" fill="#6f7b9b"/></g>
-    <g id="pod">
-      <rect x="-32" y="-48" width="64" height="44" rx="19"/>
-      <rect x="-32" y="-17" width="64" height="13" rx="6.5" fill="#000" opacity=".16"/>
-      <rect x="-24" y="-42" width="48" height="21" rx="9" fill="#dff4ff"/>
-      <rect x="-21" y="-46" width="26" height="3.5" rx="1.75" fill="#fff" opacity=".5"/>
-      <path d="M-20 -38 L-12 -38 L-18 -25 L-22 -25Z" fill="#fff" opacity=".7"/>
-      <circle cx="-18" cy="-4" r="5" fill="#26314a"/><circle cx="18" cy="-4" r="5" fill="#26314a"/>
-      <circle cx="-18" cy="-4" r="1.8" fill="#c8cdd6"/><circle cx="18" cy="-4" r="1.8" fill="#c8cdd6"/>
-    </g>
-  </defs>
-  <rect width="800" height="320" fill="url(#sk)"/>
-  <g fill="#fff" opacity=".75"><use href="#cl" x="110" y="40"/><use href="#cl" x="330" y="26"/><use href="#cl" x="620" y="52"/></g>
-  <circle cx="470" cy="128" r="70" fill="url(#glow)"/>
-  <circle cx="470" cy="128" r="32" fill="#fff0b8"/>
-  <use href="#bld" fill="#8580b6"/>
-  <use href="#bld" fill="url(#win)"/>
-  <path d="M520 204 C560 160 620 140 680 146 C730 150 770 128 800 132 L800 206Z" fill="#9187bd"/>
-  <path d="M600 208 C650 184 720 176 800 184 L800 210Z" fill="#706ca3"/>
-  <rect y="200" width="800" height="90" fill="url(#se)"/>
-  <g fill="#ffe7a8" opacity=".8"><rect x="450" y="206" width="40" height="3" rx="1.5"/><rect x="456" y="214" width="28" height="3" rx="1.5"/><rect x="462" y="222" width="16" height="3" rx="1.5"/></g>
-  <g fill="#fff" opacity=".45"><rect x="90" y="214" width="46" height="3" rx="1.5"/><rect x="360" y="236" width="60" height="3" rx="1.5"/><rect x="520" y="246" width="38" height="3" rx="1.5"/><rect x="230" y="222" width="30" height="3" rx="1.5"/></g>
-  <rect x="566" y="211" width="96" height="7" rx="3.5" fill="#a3abc0"/>
-  <path d="M584 212 L588 172 L598 172 L602 212Z" fill="#e23b34"/><path d="M584 212 L588 172 L591 172 L588 212Z" fill="#b52a25"/>
-  <rect x="585" y="163" width="16" height="10" rx="2" fill="#fff6cf"/><path d="M583 164 L593 154 L603 164Z" fill="#26314a"/>
-  <path d="M630 212 L634 172 L644 172 L648 212Z" fill="#f4f1ea"/><rect x="632" y="186" width="14" height="6" fill="#e23b34"/>
-  <rect x="631" y="163" width="16" height="10" rx="2" fill="#fff6cf"/><path d="M629 164 L639 154 L649 164Z" fill="#26314a"/>
-  <g><use href="#rock" x="60" y="272"/><use href="#rock" x="170" y="270"/><use href="#rock" x="280" y="273"/><use href="#rock" x="390" y="270"/><use href="#rock" x="500" y="272"/><use href="#rock" x="610" y="270"/><use href="#rock" x="720" y="273"/></g>
-  <g><use href="#pil" x="60" y="190"/><use href="#pil" x="170" y="190"/><use href="#pil" x="280" y="190"/><use href="#pil" x="390" y="190"/><use href="#pil" x="500" y="190"/><use href="#pil" x="610" y="190"/><use href="#pil" x="720" y="190"/></g>
-  <rect x="0" y="178" width="800" height="13" fill="#34405c"/>
-  <rect x="0" y="176" width="800" height="3" fill="#cfd8e6"/>
-  <rect x="0" y="186" width="800" height="2" fill="#4a5677"/>
-  <g id="train">
-    <use href="#pod" x="270" y="176" fill="#ffc83d"/>
-    <g fill="#26314a"><circle cx="264" cy="145" r="4.5"/><circle cx="278" cy="147" r="3.5"/></g>
-    <use href="#pod" x="540" y="176" fill="#5ec8f2"/>
-    <g fill="#26314a"><circle cx="533" cy="145" r="4.5"/><circle cx="548" cy="145" r="4.5"/></g>
-    <g transform="translate(405,176) scale(1.4)">
-      <use href="#pod" fill="#ff5a4e"/>
-      <circle cx="-8" cy="-33" r="2.8" fill="#14233a"/><circle cx="8" cy="-33" r="2.8" fill="#14233a"/>
-      <circle cx="-7" cy="-34" r=".9" fill="#fff"/><circle cx="9" cy="-34" r=".9" fill="#fff"/>
-      <path d="M-5 -27 Q0 -23 5 -27" stroke="#14233a" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-      <circle cx="-15" cy="-28" r="3" fill="#ff8f9a"/><circle cx="15" cy="-28" r="3" fill="#ff8f9a"/>
-    </g>
-  </g>
-  <rect y="282" width="800" height="18" fill="#59617d"/>
-  <g fill="#f3efe4"><rect x="40" y="290" width="40" height="3" rx="1.5"/><rect x="200" y="290" width="40" height="3" rx="1.5"/><rect x="360" y="290" width="40" height="3" rx="1.5"/><rect x="520" y="290" width="40" height="3" rx="1.5"/><rect x="680" y="290" width="40" height="3" rx="1.5"/></g>
-  <rect y="300" width="800" height="20" fill="url(#sd)"/>
-  <g transform="translate(150,214)">
-    <ellipse cx="86" cy="80" rx="86" ry="5" fill="#000" opacity=".22"/>
-    <rect x="0" y="0" width="172" height="70" rx="11" fill="#e23b34"/>
-    <rect x="0" y="52" width="172" height="18" rx="9" fill="#b52a25"/>
-    <rect x="8" y="2" width="150" height="3" rx="1.5" fill="#fff" opacity=".4"/>
-    <rect x="0" y="33" width="172" height="4" fill="#b52a25"/>
-    <g fill="#dff4ff"><rect x="10" y="9" width="26" height="18" rx="4"/><rect x="41" y="9" width="26" height="18" rx="4"/><rect x="72" y="9" width="26" height="18" rx="4"/><rect x="103" y="9" width="26" height="18" rx="4"/><rect x="134" y="9" width="30" height="18" rx="4"/><rect x="10" y="41" width="26" height="15" rx="3"/><rect x="41" y="41" width="26" height="15" rx="3"/><rect x="72" y="41" width="26" height="15" rx="3"/><rect x="150" y="40" width="16" height="18" rx="3"/></g>
-    <rect x="106" y="40" width="22" height="26" rx="3" fill="#f4efe6"/><rect x="116" y="40" width="2" height="26" fill="#c9c2b6"/>
-    <g fill="#26314a"><circle cx="23" cy="22" r="5"/><circle cx="54" cy="23" r="4"/><circle cx="85" cy="22" r="5"/><circle cx="150" cy="22" r="5"/></g>
-    <circle cx="167" cy="62" r="3.5" fill="#ffe27a"/>
-    <circle cx="36" cy="72" r="12" fill="#1d2638"/><circle cx="36" cy="72" r="4.5" fill="#c8cdd6"/>
-    <circle cx="138" cy="72" r="12" fill="#1d2638"/><circle cx="138" cy="72" r="4.5" fill="#c8cdd6"/>
-  </g>
-</svg>
-<main class="wrap">
-  <div class="hello">
-    <svg viewBox="-36 -36 72 72" aria-hidden="true"><rect x="-30" y="-26" width="60" height="52" rx="22" fill="#ff5a4e"/><rect x="-20" y="-14" width="40" height="22" rx="9" fill="#e9f7ff"/><circle cx="-8" cy="-3" r="3.2" fill="#14233a"/><circle cx="8" cy="-3" r="3.2" fill="#14233a"/><path d="M-6 3 Q0 8 6 3" stroke="#14233a" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="-15" cy="2" r="3.4" fill="#ff8f9a"/><circle cx="15" cy="2" r="3.4" fill="#ff8f9a"/></svg>
-    <p><b>안녕, 나는 캡슐이야!</b><br>오늘 저녁에 나를 타고 하늘 위로 바다를 건너가자. 그 전에 빨간 2층버스부터 타 볼까?</p>
+
+<div class="tabs-wrap">
+  <div class="tabs" role="tablist" aria-label="일정 선택">
+    <button class="tab" role="tab" data-view="all" aria-selected="true">전체</button>
+    <button class="tab" role="tab" data-view="d1" aria-selected="false">12.4 금<span class="dot-today" hidden></span></button>
+    <button class="tab" role="tab" data-view="d2" aria-selected="false">12.5 토<span class="dot-today" hidden></span></button>
+    <button class="tab" role="tab" data-view="d3" aria-selected="false">12.6 일<span class="dot-today" hidden></span></button>
+    <button class="tab" role="tab" data-view="prep" aria-selected="false">준비물·예약</button>
+  </div>
+</div>
+
+<main>
+  <section class="weather" id="weather" aria-label="3일 날씨"></section>
+
+  <div id="days"></div>
+
+  <!-- 12/4 캡슐 여행 소개: 스크립트가 d1 타임라인 위로 옮김 -->
+  <div id="d1-intro">
+    <svg class="scene" viewBox="0 0 800 320" preserveAspectRatio="xMidYMax slice" role="img" aria-label="노을 지는 해운대 바다, 공중 레일 위를 달리는 캡슐 세 대와 바닷가 길의 빨간 2층버스, 청사포 빨간·하얀 등대">
+      <defs>
+        <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#78aeea"/><stop offset=".5" stop-color="#f7b9a2"/><stop offset="1" stop-color="#ffdca8"/></linearGradient>
+        <linearGradient id="se" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f8fde"/><stop offset="1" stop-color="#1a58ad"/></linearGradient>
+        <linearGradient id="sd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7dfae"/><stop offset="1" stop-color="#eec88a"/></linearGradient>
+        <radialGradient id="glow"><stop offset="0" stop-color="#fff3c4"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></radialGradient>
+        <pattern id="win" width="8" height="10" patternUnits="userSpaceOnUse"><rect x="2" y="3" width="3" height="4" fill="#ffe9a8" opacity=".75"/></pattern>
+        <g id="cl"><circle cx="0" cy="10" r="12"/><circle cx="16" cy="2" r="16"/><circle cx="34" cy="10" r="12"/><rect x="-10" y="10" width="54" height="12" rx="6"/></g>
+        <g id="bld"><rect x="12" y="98" width="30" height="104" rx="3"/><rect x="46" y="66" width="26" height="136" rx="10"/><rect x="76" y="112" width="34" height="90" rx="3"/><rect x="114" y="82" width="24" height="120" rx="3"/><rect x="142" y="124" width="40" height="78" rx="3"/><rect x="186" y="104" width="22" height="98" rx="8"/></g>
+        <g id="pil"><rect x="-6" y="0" width="12" height="76" fill="#3a4663"/><rect x="-6" y="0" width="4" height="76" fill="#56648a"/><rect x="-14" y="72" width="28" height="8" rx="3" fill="#3a4663"/></g>
+        <g id="rock"><ellipse cx="0" cy="0" rx="34" ry="12" fill="#55607e"/><ellipse cx="-8" cy="-4" rx="18" ry="6" fill="#6f7b9b"/></g>
+        <g id="pod">
+          <rect x="-32" y="-48" width="64" height="44" rx="19"/>
+          <rect x="-32" y="-17" width="64" height="13" rx="6.5" fill="#000" opacity=".16"/>
+          <rect x="-24" y="-42" width="48" height="21" rx="9" fill="#dff4ff"/>
+          <rect x="-21" y="-46" width="26" height="3.5" rx="1.75" fill="#fff" opacity=".5"/>
+          <path d="M-20 -38 L-12 -38 L-18 -25 L-22 -25Z" fill="#fff" opacity=".7"/>
+          <circle cx="-18" cy="-4" r="5" fill="#26314a"/><circle cx="18" cy="-4" r="5" fill="#26314a"/>
+          <circle cx="-18" cy="-4" r="1.8" fill="#c8cdd6"/><circle cx="18" cy="-4" r="1.8" fill="#c8cdd6"/>
+        </g>
+      </defs>
+      <rect width="800" height="320" fill="url(#sk)"/>
+      <g fill="#fff" opacity=".75"><use href="#cl" x="110" y="40"/><use href="#cl" x="330" y="26"/><use href="#cl" x="620" y="52"/></g>
+      <circle cx="470" cy="128" r="70" fill="url(#glow)"/>
+      <circle cx="470" cy="128" r="32" fill="#fff0b8"/>
+      <use href="#bld" fill="#8580b6"/>
+      <use href="#bld" fill="url(#win)"/>
+      <path d="M520 204 C560 160 620 140 680 146 C730 150 770 128 800 132 L800 206Z" fill="#9187bd"/>
+      <path d="M600 208 C650 184 720 176 800 184 L800 210Z" fill="#706ca3"/>
+      <rect y="200" width="800" height="90" fill="url(#se)"/>
+      <g fill="#ffe7a8" opacity=".8"><rect x="450" y="206" width="40" height="3" rx="1.5"/><rect x="456" y="214" width="28" height="3" rx="1.5"/><rect x="462" y="222" width="16" height="3" rx="1.5"/></g>
+      <g fill="#fff" opacity=".45"><rect x="90" y="214" width="46" height="3" rx="1.5"/><rect x="360" y="236" width="60" height="3" rx="1.5"/><rect x="520" y="246" width="38" height="3" rx="1.5"/><rect x="230" y="222" width="30" height="3" rx="1.5"/></g>
+      <rect x="566" y="211" width="96" height="7" rx="3.5" fill="#a3abc0"/>
+      <path d="M584 212 L588 172 L598 172 L602 212Z" fill="#e23b34"/><path d="M584 212 L588 172 L591 172 L588 212Z" fill="#b52a25"/>
+      <rect x="585" y="163" width="16" height="10" rx="2" fill="#fff6cf"/><path d="M583 164 L593 154 L603 164Z" fill="#26314a"/>
+      <path d="M630 212 L634 172 L644 172 L648 212Z" fill="#f4f1ea"/><rect x="632" y="186" width="14" height="6" fill="#e23b34"/>
+      <rect x="631" y="163" width="16" height="10" rx="2" fill="#fff6cf"/><path d="M629 164 L639 154 L649 164Z" fill="#26314a"/>
+      <g><use href="#rock" x="60" y="272"/><use href="#rock" x="170" y="270"/><use href="#rock" x="280" y="273"/><use href="#rock" x="390" y="270"/><use href="#rock" x="500" y="272"/><use href="#rock" x="610" y="270"/><use href="#rock" x="720" y="273"/></g>
+      <g><use href="#pil" x="60" y="190"/><use href="#pil" x="170" y="190"/><use href="#pil" x="280" y="190"/><use href="#pil" x="390" y="190"/><use href="#pil" x="500" y="190"/><use href="#pil" x="610" y="190"/><use href="#pil" x="720" y="190"/></g>
+      <rect x="0" y="178" width="800" height="13" fill="#34405c"/>
+      <rect x="0" y="176" width="800" height="3" fill="#cfd8e6"/>
+      <rect x="0" y="186" width="800" height="2" fill="#4a5677"/>
+      <g id="train">
+        <use href="#pod" x="270" y="176" fill="#ffc83d"/>
+        <g fill="#26314a"><circle cx="264" cy="145" r="4.5"/><circle cx="278" cy="147" r="3.5"/></g>
+        <use href="#pod" x="540" y="176" fill="#5ec8f2"/>
+        <g fill="#26314a"><circle cx="533" cy="145" r="4.5"/><circle cx="548" cy="145" r="4.5"/></g>
+        <g transform="translate(405,176) scale(1.4)">
+          <use href="#pod" fill="#ff5a4e"/>
+          <circle cx="-8" cy="-33" r="2.8" fill="#14233a"/><circle cx="8" cy="-33" r="2.8" fill="#14233a"/>
+          <circle cx="-7" cy="-34" r=".9" fill="#fff"/><circle cx="9" cy="-34" r=".9" fill="#fff"/>
+          <path d="M-5 -27 Q0 -23 5 -27" stroke="#14233a" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+          <circle cx="-15" cy="-28" r="3" fill="#ff8f9a"/><circle cx="15" cy="-28" r="3" fill="#ff8f9a"/>
+        </g>
+      </g>
+      <rect y="282" width="800" height="18" fill="#59617d"/>
+      <g fill="#f3efe4"><rect x="40" y="290" width="40" height="3" rx="1.5"/><rect x="200" y="290" width="40" height="3" rx="1.5"/><rect x="360" y="290" width="40" height="3" rx="1.5"/><rect x="520" y="290" width="40" height="3" rx="1.5"/><rect x="680" y="290" width="40" height="3" rx="1.5"/></g>
+      <rect y="300" width="800" height="20" fill="url(#sd)"/>
+      <g transform="translate(150,214)">
+        <ellipse cx="86" cy="80" rx="86" ry="5" fill="#000" opacity=".22"/>
+        <rect x="0" y="0" width="172" height="70" rx="11" fill="#e23b34"/>
+        <rect x="0" y="52" width="172" height="18" rx="9" fill="#b52a25"/>
+        <rect x="8" y="2" width="150" height="3" rx="1.5" fill="#fff" opacity=".4"/>
+        <rect x="0" y="33" width="172" height="4" fill="#b52a25"/>
+        <g fill="#dff4ff"><rect x="10" y="9" width="26" height="18" rx="4"/><rect x="41" y="9" width="26" height="18" rx="4"/><rect x="72" y="9" width="26" height="18" rx="4"/><rect x="103" y="9" width="26" height="18" rx="4"/><rect x="134" y="9" width="30" height="18" rx="4"/><rect x="10" y="41" width="26" height="15" rx="3"/><rect x="41" y="41" width="26" height="15" rx="3"/><rect x="72" y="41" width="26" height="15" rx="3"/><rect x="150" y="40" width="16" height="18" rx="3"/></g>
+        <rect x="106" y="40" width="22" height="26" rx="3" fill="#f4efe6"/><rect x="116" y="40" width="2" height="26" fill="#c9c2b6"/>
+        <g fill="#26314a"><circle cx="23" cy="22" r="5"/><circle cx="54" cy="23" r="4"/><circle cx="85" cy="22" r="5"/><circle cx="150" cy="22" r="5"/></g>
+        <circle cx="167" cy="62" r="3.5" fill="#ffe27a"/>
+        <circle cx="36" cy="72" r="12" fill="#1d2638"/><circle cx="36" cy="72" r="4.5" fill="#c8cdd6"/>
+        <circle cx="138" cy="72" r="12" fill="#1d2638"/><circle cx="138" cy="72" r="4.5" fill="#c8cdd6"/>
+      </g>
+    </svg>
+
+    <div class="hello">
+      <svg viewBox="-36 -36 72 72" aria-hidden="true"><rect x="-30" y="-26" width="60" height="52" rx="22" fill="#ff5a4e"/><rect x="-20" y="-14" width="40" height="22" rx="9" fill="#e9f7ff"/><circle cx="-8" cy="-3" r="3.2" fill="#14233a"/><circle cx="8" cy="-3" r="3.2" fill="#14233a"/><path d="M-6 3 Q0 8 6 3" stroke="#14233a" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="-15" cy="2" r="3.4" fill="#ff8f9a"/><circle cx="15" cy="2" r="3.4" fill="#ff8f9a"/></svg>
+      <p><b>안녕, 나는 캡슐이야!</b><br>오늘 저녁에 나를 타고 하늘 위로 바다를 건너가자. 그 전에 빨간 2층버스부터 타 볼까?</p>
+    </div>
+
+    <div class="sunset" aria-label="12월 4일 해 지는 시각">
+      <div class="sk"><small>해가 져요</small><span class="big">17:11</span><small>바다가 주황빛</small></div>
+      <div class="sk"><small>어둑해져요</small><span class="big">17:39</span><small>하늘이 파랗게</small></div>
+      <div class="sk"><small>깜깜해요</small><span class="big">18:10</span><small>불빛만 반짝</small></div>
+    </div>
+    <p class="skn">스카이캡슐은 17:30~18:00에 들어가서 30분을 타니까, 노을이 끝나고 깜깜해지는 순간을 캡슐 안에서 보게 돼요. 해가 지면 바닷바람이 차가우니 겉옷은 꼭 챙겨요.</p>
   </div>
 
-  <h2>내일 하늘</h2>
-  <div class="sky">
-    <div class="sk"><small>날씨</small><span class="big">맑음</span><small>8~19℃, 비 소식 없음</small></div>
-    <div class="sk"><small>해가 져요</small><span class="big">17:11</span><small>해운대 바다가 주황빛</small></div>
-    <div class="sk"><small>어둑해져요</small><span class="big">17:39</span><small>하늘이 파랗게 어두워짐</small></div>
-    <div class="sk"><small>깜깜해요</small><span class="big">18:10</span><small>불빛만 반짝</small></div>
-  </div>
-  <p class="skn">스카이캡슐은 17:30~18:00에 들어가서 30분을 타니까, 노을이 끝나고 하늘이 파랗게 어두워지다 깜깜해지는 순간을 캡슐 안에서 보게 돼요. 낮엔 포근해도 해가 지면 바닷바람이 차가우니 겉옷은 꼭 챙겨요. 토요일부터는 비 예보가 있어요.</p>
+  <section id="prep" hidden>
+    <h2 class="prep-h">준비물·예약</h2>
+    <p class="prep-sub">출발 전에 챙길 것과, 지금 해 둬야 하는 예약이에요.</p>
 
-  <h2>오늘의 정거장</h2>
-  <ol class="route" id="route"></ol>
-
-  <h2>준비물</h2>
-  <div class="cards">
-    <div class="card">
-      <h3>가방에 챙겨요</h3>
+    <div class="chk-card">
+      <h3>가방에 챙겨요 <span class="done-count" id="doneCount"></span></h3>
       <ul class="chk" id="chk"></ul>
-      <button type="button" id="reset">처음부터 다시 체크</button>
+      <button class="btn-reset" type="button" id="reset">체크 모두 지우기</button>
     </div>
-    <div class="card">
-      <h3>표와 돈</h3>
-      <div class="price"><span>스카이캡슐 2인 탑승권<br><small>예매 완료, 31개월 아이는 무료</small></span><b>50,000원</b></div>
-      <div class="price"><span>2층버스 어른 1장<br><small>현장에서 구매</small></span><b>20,000원</b></div>
-      <div class="price"><span>2층버스 소인 1장<br><small>48개월 미만 무료는 보호자 1명당 1명</small></span><b>10,000원</b></div>
-      <div class="price"><span>택시 두 번<br><small>해운대→청사포, 미포→식당</small></span><b>짧은 거리</b></div>
-    </div>
-  </div>
 
-  <h2>버스를 놓치면</h2>
-  <div class="cards">
-    <div class="card planb">
-      <h3>15:45 버스를 타요</h3>
+    <h3 class="prep-group">12/4(금) 2층버스 · 스카이캡슐</h3>
+
+    <div class="bcard">
+      <h3>🎟️ 표와 돈</h3>
+      <div class="price-row"><span>스카이캡슐 2인 탑승권<small>예매 완료, 31개월 아이는 무료</small></span><b>50,000원</b></div>
+      <div class="price-row"><span>2층버스 어른 1장<small>현장에서 구매</small></span><b>20,000원</b></div>
+      <div class="price-row"><span>2층버스 소인 1장<small>48개월 미만 무료는 보호자 1명당 1명</small></span><b>10,000원</b></div>
+      <div class="price-row"><span>택시 두 번<small>해운대→청사포, 미포→식당</small></span><b>짧은 거리</b></div>
+    </div>
+
+    <div class="bcard planb">
+      <h3>🚌 버스를 놓치면 15:45 버스</h3>
       <p>해운대해수욕장 16:50 도착 → 바로 택시로 청사포. 17:30~18:00 입장에 맞출 수 있어요. 모래놀이는 건너뛰어요.</p>
       <p>그래도 늦을 것 같으면 부산역에서 바로 택시를 타요. 청사포까지 40분쯤.</p>
     </div>
-    <div class="card">
-      <h3>전화번호</h3>
-      <p>블루라인파크 (스카이캡슐)<br><span class="tel">051-701-5548</span></p>
-      <p>부산시티투어 (2층버스)<br><span class="tel">051-464-9898</span></p>
-      <p><a href="https://www.citytourbusan.com/ko/02course/02.php">레드라인 시간표</a> · <a href="https://www.bluelinepark.com/">블루라인파크</a></p>
+
+    <div class="bcard">
+      <h3>📞 전화번호</h3>
+      <div class="tel-row"><span>블루라인파크 (스카이캡슐)</span><a class="tel" href="tel:051-701-5548">051-701-5548</a></div>
+      <div class="tel-row"><span>부산시티투어 (2층버스)</span><a class="tel" href="tel:051-464-9898">051-464-9898</a></div>
+      <p><a href="https://www.citytourbusan.com/ko/02course/02.php" target="_blank" rel="noopener">레드라인 시간표</a> · <a href="https://www.bluelinepark.com/" target="_blank" rel="noopener">블루라인파크</a></p>
     </div>
-  </div>
 
-  <h2>친구에게 보낼 메시지</h2>
-  <div class="card">
-    <p class="msg" id="msg">해운대 달맞이길 '이너리트위드키즈'에서 보자. 예약이 안 돼서 6시 전에 먼저 가서 어른 2명, 아이 2명으로 접수해 줘. 지하 1층에 주차하면 돼. 나는 6시 반쯤 택시로 갈게. 8시에 문 닫아.</p>
-    <button type="button" id="copy">메시지 복사</button>
-    <span id="copied" role="status"></span>
-  </div>
+    <div class="bcard">
+      <h3>💬 친구에게 보낼 메시지</h3>
+      <p class="msg" id="msg">해운대 달맞이길 '이너리트위드키즈'에서 보자. 예약이 안 돼서 6시 전에 먼저 가서 어른 2명, 아이 2명으로 접수해 줘. 지하 1층에 주차하면 돼. 나는 6시 반쯤 택시로 갈게. 8시에 문 닫아.</p>
+      <button class="cta" type="button" id="copy">메시지 복사</button>
+      <span class="copied" id="copied" role="status"></span>
+    </div>
 
-  <p class="foot">해 지는 시각은 timeanddate.com 부산 기준, 날씨는 12월 3일에 나온 예보라 내일 아침에 한 번 더 확인해요. 시간표는 부산시티투어 레드라인 공식 시간표, 스카이캡슐 정보는 블루라인파크 예매 사이트 기준이에요. 차가 막히면 버스가 늦을 수 있어요. 식당 정보는 육아 여행 사이트 글이라 가기 전에 지도 앱에서 영업시간을 확인해요.</p>
+    <h3 class="prep-group">12/5(토) · 12/6(일)</h3>
+
+    <div class="bcard">
+      <h3>🚠 송도 해상케이블카 <span class="when">12/5(토) 09:20</span></h3>
+      <ul>
+        <li><b>온라인 사전예매</b>가 1,000원 저렴해요. <b>금(12/4) 밤까지</b> 결제하면 돼요.</li>
+        <li>당일 구매·당일 사용은 안 돼요. 오늘 밤이 사실상 마지막이에요.</li>
+        <li>36개월 미만은 무료 — 증빙(가족관계증명서·주민등록등본)을 챙겨요.</li>
+        <li>미사용·운행 중단이면 <b>100% 환불</b>이니 날씨 걱정되면 미리 사 두세요.</li>
+      </ul>
+      <div class="alert"><span class="ic">⚠️</span><span>토요일은 13시경부터 비 예보. 09:20은 비 오기 전이라 그대로 진행해요.</span></div>
+      <a class="cta" href="https://leisure-web.yanolja.com/leisure/10323482" target="_blank" rel="noopener">NOL에서 예매하기 →</a>
+    </div>
+
+    <div class="bcard">
+      <h3>♨️ 스파해수랑 <span class="when">12/6(일) 12:25</span></h3>
+      <ul>
+        <li><b>패밀리룸·키즈룸</b>을 쓰려면 <b>사전예약 필수</b>예요.</li>
+        <li>일반 사우나·찜질은 예약 없이 <b>현장 결제</b>로 들어가요.</li>
+        <li>36개월 미만은 무료, 사우나 3시간·찜질 5시간 무료 주차예요.</li>
+      </ul>
+      <div class="price-row"><span>주말 대인</span><b>18,000원</b></div>
+      <div class="price-row"><span>주말 소인</span><b>13,000원</b></div>
+      <div class="price-row"><span>36개월 미만</span><b>무료</b></div>
+      <a class="cta" href="https://www.spahaesurang.co.kr/reservation" target="_blank" rel="noopener">패밀리룸·키즈룸 예약하기 →</a>
+      <div class="maps" style="margin-top:10px">
+        <a class="map" href="https://map.kakao.com/link/search/%EC%8A%A4%ED%8C%8C%ED%95%B4%EC%88%98%EB%9E%91" target="_blank" rel="noopener">📍 카카오맵에서 보기</a>
+      </div>
+    </div>
+  </section>
 </main>
+
+<footer>
+  <p>2026-12-04 새벽 기준으로 정리한 일정이에요. 날씨 예보는 바뀔 수 있으니 출발 전에 한 번 더 확인해 주세요.</p>
+  <p>해 지는 시각은 timeanddate.com 부산 기준, 2층버스 시간은 부산시티투어 레드라인 공식 시간표, 스카이캡슐 정보는 블루라인파크 예매 사이트 기준이에요. 차가 막히면 버스가 늦을 수 있어요.</p>
+  <p>이동 시간은 차량 기준 대략값(TMAP)이라 막히면 조금 더 걸려요. 영업시간·주차 요금은 바뀔 수 있으니 가기 전에 지도 앱에서 확인해요.</p>
+</footer>
+
 <script>
-{
-const C={train:"#5ec8f2",food:"#ffc83d",bus:"#ff5a4e",sand:"#f2b94b",taxi:"#ffd23f",cap:"#ff5a4e",star:"#7a6aa8",moon:"#1565c0"};
-const I={
-train:'<path d="M5 3h8a3 3 0 0 1 3 3v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a3 3 0 0 1 3-3zM4 7h10M6 17l-2 2M12 17l2 2" stroke="#14233a" stroke-width="2" fill="none" stroke-linecap="round"/>',
-food:'<path d="M2 9h14a7 7 0 0 1-14 0zM6 3v3M9 2v4M12 3v3" stroke="#14233a" stroke-width="2" fill="none" stroke-linecap="round"/>',
-bus:'<rect x="2" y="2" width="14" height="13" rx="2" stroke="#fff" stroke-width="2" fill="none"/><path d="M2 8h14M5 15v2M13 15v2" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
-sand:'<path d="M3 15h12M5 15l2-8h4l2 8M9 7V3l4 2-4 1" stroke="#14233a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
-taxi:'<path d="M3 11l2-5h8l2 5v4H3zM6 3h6" stroke="#14233a" stroke-width="2" fill="none" stroke-linejoin="round"/><circle cx="6" cy="13" r="1.3" fill="#14233a"/><circle cx="12" cy="13" r="1.3" fill="#14233a"/>',
-cap:'<path d="M9 1v4" stroke="#fff" stroke-width="2"/><rect x="2" y="5" width="14" height="12" rx="5" stroke="#fff" stroke-width="2" fill="none"/><path d="M5 10h8" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
-star:'<path d="M9 2l2 5 5 .5-4 3.5 1.3 5L9 13.3 4.7 16 6 11 2 7.5 7 7z" fill="#fff"/>',
-moon:'<path d="M12 2a7 7 0 1 0 4 12A6 6 0 0 1 12 2z" fill="#fff"/>'};
-const S=[
-{h:"13:30",e:"13:40",k:"train",t:"부산역 도착",p:"기차에서 내리면 화장실부터 들러요.",kid:"칙칙폭폭, 부산에 왔다!"},
-{h:"13:40",e:"14:35",k:"food",t:"부산역 앞에서 점심",p:"정짓간 부산역점(유아의자 있음)이나 신창국밥 부산역점. 국밥에 밥 말아서 나눠 먹어요. 물과 간식도 여기서 사요.",kid:"뜨끈한 국밥 냠냠"},
-{h:"14:35",e:"14:55",k:"bus",t:"2층버스 줄 서기",p:"KTX 부산역 1층 1번 출구 → 라마다앙코르호텔 맞은편. 타기 전에 화장실 한 번 더! 버스 안에는 화장실이 없어요.",kid:"빨간 버스 오나 찾아보자"},
-{h:"14:55",e:"16:00",k:"bus",t:"레드라인 2층버스 출발",p:"부산항대교 → 광안리 15:40 → 마린시티 15:49 → 동백섬 15:53. 출발하자마자 다리로 올라가는 빙글빙글 높은 길이 있어요.",kid:"2층 앞자리에서 바다 찾기!",key:1},
-{h:"16:00",e:"16:40",k:"sand",t:"해운대해수욕장에서 내려요",p:"모래사장에서 놀고 간식 먹기. 해가 지기 전이라 아직 밝아요(해 지는 시각 17:11).",kid:"모래성 하나 만들고 가자"},
-{h:"16:40",e:"17:00",k:"taxi",t:"택시로 청사포 가기",p:"10분 남짓. 미포 쪽 오르막을 걷지 않아도 돼요.",kid:"택시 타고 슝"},
-{h:"17:00",e:"17:30",k:"star",t:"청사포 정거장에서 기다리기",p:"모바일 탑승권(알림톡)과 31개월 아이 나이 확인할 것(등본 사진)을 준비해요.",kid:"캡슐이가 오고 있어!"},
-{h:"17:30",e:"18:00",k:"cap",t:"스카이캡슐 타기 (청사포 → 미포)",p:"17:30~18:00 사이에 입장하면 순서대로 타요. 30분 동안 하늘이 파랗게 어두워지다(17:39) 깜깜해지는(18:10) 바다를 봐요. 늦어도 18:00 전에는 꼭 입장!",kid:"하늘이 까매지면 불빛 세어 보기",key:1},
-{h:"18:00",e:"18:30",k:"taxi",t:"미포 도착 → 택시로 식당",p:"달맞이길 이너리트위드키즈까지 5~10분. 친구가 먼저 가서 접수해 둬요.",kid:"이모(삼촌) 만나러 가자"},
-{h:"18:30",e:"20:00",k:"food",t:"친구랑 저녁",p:"아이들은 모래놀이·정글짐·미술놀이(세트 주문 시). 20:00에 문을 닫으니 도착하면 바로 주문해요.",kid:"놀이방에서 신나게!",key:1},
-{h:"20:00",e:"23:59",k:"moon",t:"택시로 숙소",p:"친구 차에는 카시트가 없으니 택시로 따로 가요.",kid:"오늘 정말 잘했어, 잘 자!"}];
-const route=document.getElementById('route');
-route.innerHTML=S.map((s,i)=>`<li class="st${s.key?' key':''}" data-i="${i}"><div class="tm">${s.h}</div><div class="dot" style="background:${C[s.k]}"><svg viewBox="0 0 18 18" aria-hidden="true">${I[s.k]}</svg></div><div><div class="t">${s.t}</div><p>${s.p}</p><span class="kid">${s.kid}</span></div></li>`).join('');
-const mark=()=>{const d=new Date();if(d.getFullYear()!==2026||d.getMonth()!==11||d.getDate()!==4)return;const m=d.getHours()*60+d.getMinutes();const toM=x=>{const[a,b]=x.split(':');return +a*60+ +b};route.querySelectorAll('.st').forEach(li=>{const s=S[+li.dataset.i];li.classList.toggle('now',m>=toM(s.h)&&m<toM(s.e))})};
-mark();setInterval(mark,60000);
-const items=["모바일 탑승권 알림톡 확인","31개월 아이 나이 확인할 것 (등본 사진)","물·간식 (버스 65분)","아이들 겉옷·모자 (밤바다 바람)","기저귀·물티슈","버스표 살 카드 (30,000원)","휴대폰 충전"];
-let saved={};try{saved=JSON.parse(localStorage.getItem('busan-chk')||'{}')}catch(e){}
-const chk=document.getElementById('chk');
-const drawChk=()=>{chk.innerHTML=items.map((t,i)=>`<li><label><input type="checkbox" id="c${i}"${saved[i]?' checked':''}><span>${t}</span></label></li>`).join('')};
-drawChk();
-chk.addEventListener('change',e=>{const i=e.target.id.slice(1);saved[i]=e.target.checked;try{localStorage.setItem('busan-chk',JSON.stringify(saved))}catch(err){}});
-document.getElementById('reset').addEventListener('click',()=>{saved={};try{localStorage.removeItem('busan-chk')}catch(e){}drawChk()});
-document.getElementById('copy').addEventListener('click',async()=>{const o=document.getElementById('copied');try{await navigator.clipboard.writeText(document.getElementById('msg').textContent);o.textContent=' 복사했어요'}catch(e){o.textContent=' 복사가 안 돼요. 길게 눌러 복사해 주세요'}});
+const DAYS = [
+  {
+    id:'d1', date:'12월 4일 금요일', day:'12.4', dow:'금요일',
+    theme:'기차 · 2층버스 · 스카이캡슐 · 친구랑 저녁',
+    weather:{icon:'☀️', label:'맑음', temp:'11~15°C', note:'비 소식 없음 · 해 지면 바닷바람 차가움', cls:'sun'},
+    intro:'d1-intro',
+    stops:[
+      {t:'13:30', e:'13:40', title:'부산역 도착', place:'KTX 부산역',
+       note:'기차에서 내리면 화장실부터 들러요.', kid:'칙칙폭폭, 부산에 왔다!'},
+      {t:'13:40', e:'14:35', title:'부산역 앞에서 점심', place:'정짓간 부산역점 · 신창국밥 부산역점',
+       note:'정짓간(유아의자 있음)이나 신창국밥. 국밥에 밥 말아서 나눠 먹어요. 물과 간식도 여기서 사요.',
+       kid:'뜨끈한 국밥 냠냠',
+       maps:[['정짓간','정짓간 부산역점'],['신창국밥','신창국밥 부산역점']]},
+      {t:'14:35', e:'14:55', title:'2층버스 줄 서기', place:'부산역 1층 1번 출구 → 라마다앙코르호텔 맞은편',
+       note:'타기 전에 화장실 한 번 더! 버스 안에는 화장실이 없어요.', kid:'빨간 버스 오나 찾아보자'},
+      {t:'14:55', e:'16:00', key:true, tag:'2층버스', title:'레드라인 2층버스 출발', place:'부산항대교 → 광안리 → 마린시티 → 동백섬',
+       note:'광안리 15:40 → 마린시티 15:49 → 동백섬 15:53. 출발하자마자 다리로 올라가는 빙글빙글 높은 길이 있어요.',
+       chips:['약 65분','놓치면 15:45 버스'], kid:'2층 앞자리에서 바다 찾기!'},
+      {t:'16:00', e:'16:40', title:'해운대해수욕장에서 내려요', place:'해운대해수욕장',
+       note:'모래사장에서 놀고 간식 먹기. 해 지기 전이라 아직 밝아요(17:11 일몰).', kid:'모래성 하나 만들고 가자',
+       maps:[['해운대','해운대해수욕장']]},
+      {t:'16:40', e:'17:00', title:'택시로 청사포 가기', place:'해운대 → 청사포',
+       note:'10분 남짓. 미포 쪽 오르막을 걷지 않아도 돼요.', chips:['택시 10분'], kid:'택시 타고 슝'},
+      {t:'17:00', e:'17:30', title:'청사포 정거장에서 기다리기', place:'블루라인파크 청사포정거장',
+       note:'모바일 탑승권(알림톡)과 31개월 아이 나이 확인할 것(등본 사진)을 준비해요.', kid:'캡슐이가 오고 있어!',
+       maps:[['청사포정거장','청사포정거장 블루라인파크']]},
+      {t:'17:30', e:'18:00', key:true, tag:'스카이캡슐', title:'스카이캡슐 타기 (청사포 → 미포)', place:'해운대 블루라인파크',
+       note:'17:30~18:00 사이 입장하면 순서대로 타요. 30분 동안 하늘이 파랗게 어두워지다(17:39) 깜깜해지는(18:10) 바다를 봐요.',
+       chips:['늦어도 18:00 전 입장!'], kid:'하늘이 까매지면 불빛 세어 보기'},
+      {t:'18:00', e:'18:30', title:'미포 도착 → 택시로 식당', place:'미포 → 달맞이길',
+       note:'이너리트위드키즈까지 5~10분. 친구가 먼저 가서 접수해 둬요.', kid:'이모(삼촌) 만나러 가자'},
+      {t:'18:30', e:'20:00', key:true, tag:'저녁', title:'친구랑 저녁', place:'이너리트위드키즈 · 해운대 달맞이길',
+       note:'아이들은 모래놀이·정글짐·미술놀이(세트 주문 시). 20:00에 문 닫으니 도착하면 바로 주문해요.',
+       chips:['~20:00','예약 불가'], kid:'놀이방에서 신나게!',
+       maps:[['식당','이너리트위드키즈']]},
+      {t:'20:00', e:'21:00', title:'택시로 영도 숙소 · 체크인', place:'영도 숙소 · 청학동',
+       note:'친구 차에는 카시트가 없으니 택시로 따로 가요. 차를 가져왔다면 주차는 청학시장공영주차장(1일 2,400원).',
+       chips:['주차 1일 2,400원'], kid:'오늘 정말 잘했어!',
+       maps:[['주차장','청학시장공영주차장']]},
+      {t:'밤', txt:true, title:'장보기 · 숙소 휴식', place:'영도 센텀마트 · GS25 (숙소에서 도보 5분)',
+       note:'센텀마트 청학로 48, GS25 청학로 50. 물·우유·아침거리·기저귀를 사요. 늦은 시간이라 마트 영업은 지도 앱에서 확인. 내일 08:30 모모스커피부터 시작이라 일찍 재워요.',
+       chips:['도보 5분'],
+       maps:[['센텀마트','영도 센텀마트'],['GS25','GS25 청학로']]}
+    ]
+  },
+  {
+    id:'d2', date:'12월 5일 토요일', day:'12.5', dow:'토요일',
+    theme:'케이블카 · 국밥 · 낮잠 · 결혼식',
+    weather:{icon:'🌧️', label:'13시경 비 시작', temp:'11~19°C', note:'오전엔 흐림, 오후 우산 필수', cls:'rain'},
+    stops:[
+      {t:'08:30', title:'모모스커피 영도점', place:'봉래나루로 160',
+       note:'차 8분 · 08:00 오픈. 오픈 직후라 자리가 여유로워요. 커피 사서 바다 보고 와요.',
+       chips:['차 8분','08시 오픈'],
+       maps:[['모모스','모모스커피 영도점']]},
+      {t:'09:20', title:'송도 해상케이블카', place:'송도해변로 171',
+       note:'차 14분 · 09:00 오픈. 36개월 미만은 무료라 둘째는 증빙만 챙기면 돼요. 온라인 사전예매가 1,000원 저렴.',
+       chips:['차 14분','09시 오픈','36개월 미만 무료'],
+       maps:[['케이블카','송도해상케이블카']]},
+      {t:'10:45', title:'재기돼지국밥', place:'절영로49번길 25',
+       note:'차 10분 · 08:00 오픈. 남항시장 공영주차장에 세우고 걸어가요. 국밥이 금방 나와서 아이랑 먹기 편해요.',
+       chips:['차 10분','남항시장 주차'],
+       maps:[['식당','재기돼지국밥'],['주차장','남항시장 공영주차장']]},
+      {t:'11:45', title:'숙소 복귀 · 낮잠 · 환복', place:'영도 숙소',
+       note:'약 2시간 45분. 둘째 낮잠 재우고, 결혼식 옷으로 갈아입고, 짐도 미리 정리해 둬요.',
+       chips:['~14:31','약 2시간 45분']},
+      {t:'14:31', title:'숙소 출발', place:'영도 → 남구 전포',
+       note:'TMAP 기준 약 28분. 15:00 도착 목표로 여유 있게 출발해요.',
+       chips:['차 약 28분']},
+      {t:'15:00', title:'아바니 센트럴 부산 호텔 도착', place:'남구 전포대로 133',
+       note:'결혼식 1시간 전 도착. 주차하고 바로 올라가서 아이들 정리해요.',
+       chips:['결혼식 1시간 전'],
+       maps:[['호텔','아바니 센트럴 부산 호텔']]},
+      {t:'16:00', e:'17:00', tag:'결혼식', key:true, title:'결혼식', place:'아바니 센트럴 부산 호텔',
+       note:'17:00까지. 예식 끝나면 인사하고 천천히 나와요.',
+       chips:['16:00~17:00']}
+    ]
+  },
+  {
+    id:'d3', date:'12월 6일 일요일', day:'12.6', dow:'일요일',
+    theme:'체크아웃 · 스파 · 귀가',
+    weather:{icon:'🌬️', label:'종일 비 · 강풍', temp:'15~19°C', note:'실내 위주로 다니기 좋은 날', cls:'wind'},
+    alert:{
+      title:'부산브릿지마라톤 교통통제 (05:00~13:30)',
+      lines:[
+        '<b>남항대교·천마터널 부분통제</b> — 남항대교 → 충무동사거리는 <b>1~2개 차선만</b> 통행할 수 있어요.',
+        '입구 ~ 충무동사거리 구간 통제는 <b>11:20에 먼저 끝나요</b> (남항대교 구간은 13:30까지).',
+        '숙소 → 스파해수랑 이동이 남항대교에서 막힐 수 있어요. <b>부산대교·영도대교로 우회</b>하거나 <b>15~20분 일찍 출발</b>하세요.'
+      ]
+    },
+    stops:[
+      {t:'12:00', title:'체크아웃', place:'영도 숙소',
+       note:'짐 다 싣고 방 정리하고 나와요. 스파까지 평소 차 약 24분이지만, 오늘은 마라톤 통제로 남항대교가 막혀요. 부산대교·영도대교로 우회하거나 15~20분 일찍 출발해요.',
+       chips:['차 약 24분','⚠️ 남항대교 정체']},
+      {t:'12:25', e:'15:00', title:'송도 스파해수랑', place:'서구 충무대로 134',
+       note:'비 오는 일요일엔 여기가 딱이에요. 사우나 3시간·찜질 5시간 무료 주차. 36개월 미만은 무료. 12~13시는 남항대교 통제가 남아 있으니 우회로로 와요.',
+       chips:['대인 18,000원','소인 13,000원','36개월 미만 무료','무료 주차'],
+       maps:[['스파','스파해수랑']]},
+      {t:'이후', txt:true, title:'귀가 출발', place:'부산 → 집',
+       note:'아이들 씻기고 점심 겸 간단히 먹은 뒤 출발해요. 비·강풍이라 평소보다 여유 있게.'}
+    ]
+  }
+];
+const TRIP_DATES = {4:'d1', 5:'d2', 6:'d3'};
+
+/* ---------- weather strip ---------- */
+const weatherEl = document.getElementById('weather');
+weatherEl.innerHTML = DAYS.map(d => `
+  <div class="wcard ${d.weather.cls}">
+    <div class="wi" aria-hidden="true">${d.weather.icon}</div>
+    <div class="winfo">
+      <div class="wd">${d.day} ${d.dow}</div>
+      <div class="wl">${d.weather.label}</div>
+      <div class="wn">${d.weather.note}</div>
+    </div>
+    <div class="wt">${d.weather.temp}</div>
+  </div>`).join('');
+
+/* ---------- timeline ---------- */
+const mapIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>';
+const kakao = query => 'https://map.kakao.com/link/search/' + encodeURIComponent(query);
+
+function renderChips(chips){
+  if (!chips || !chips.length) return '';
+  return `<div class="chips">${chips.map(c => `<span class="chip">${c}</span>`).join('')}</div>`;
 }
+function renderMaps(maps){
+  if (!maps || !maps.length) return '';
+  return `<div class="maps">${maps.map(([label, query]) => `<a class="map" href="${kakao(query)}" target="_blank" rel="noopener" aria-label="${query} 카카오맵">${mapIcon}${label}</a>`).join('')}</div>`;
+}
+function renderStop(stop, dayId, index){
+  const classes = ['stop'];
+  if (stop.key) classes.push('key');
+  return `
+    <li class="${classes.join(' ')}" data-day="${dayId}" data-i="${index}">
+      <div class="tm${stop.txt ? ' txt' : ''}">${stop.t}</div>
+      <div class="body">
+        <div class="ttl">${stop.title}${stop.tag ? `<span class="tag">${stop.tag}</span>` : ''}</div>
+        <div class="place">${stop.place}</div>
+        <p class="note">${stop.note}</p>
+        ${stop.kid ? `<span class="kid">🧒 ${stop.kid}</span>` : ''}
+        ${renderChips(stop.chips)}
+        ${renderMaps(stop.maps)}
+      </div>
+    </li>`;
+}
+function renderDay(day){
+  const alertHtml = day.alert
+    ? `<div class="day-alert"><div class="ah"><span aria-hidden="true">⚠️</span>${day.alert.title}</div><ul>${day.alert.lines.map(line => `<li>${line}</li>`).join('')}</ul></div>`
+    : '';
+  return `
+  <section class="day" id="${day.id}" data-day="${day.id}" aria-label="${day.date}">
+    <div class="day-head">
+      <div>
+        <div class="d-day"><span>${day.day}</span> ${day.dow}</div>
+        <div class="d-theme">${day.theme}</div>
+      </div>
+      <div class="d-w">${day.weather.icon} ${day.weather.temp}</div>
+    </div>
+    ${alertHtml}
+    <div class="intro-slot"></div>
+    <ol class="tl">${day.stops.map((stop, i) => renderStop(stop, day.id, i)).join('')}</ol>
+  </section>`;
+}
+
+document.getElementById('days').innerHTML = DAYS.map(renderDay).join('');
+DAYS.filter(day => day.intro).forEach(day => {
+  document.querySelector(`#${day.id} .intro-slot`).appendChild(document.getElementById(day.intro));
+});
+
+/* ---------- "지금 여기" ---------- */
+const toMinutes = hhmm => { const [h, m] = hhmm.split(':'); return +h * 60 + +m; };
+const isClock = value => /^\d{1,2}:\d{2}$/.test(value);
+
+function todayKey(){
+  const now = new Date();
+  if (now.getFullYear() !== 2026 || now.getMonth() !== 11) return null;
+  return TRIP_DATES[now.getDate()] || null;
+}
+function stopRange(day, index){
+  const stop = day.stops[index];
+  if (!isClock(stop.t)) return null;
+  const start = toMinutes(stop.t);
+  const next = day.stops.slice(index + 1).find(s => isClock(s.t));
+  const end = stop.e ? toMinutes(stop.e) : (next ? toMinutes(next.t) : start + 90);
+  return [start, end];
+}
+function markNow(){
+  const key = todayKey();
+  const now = new Date();
+  const minutes = now.getHours() * 60 + now.getMinutes();
+  let current = null;
+  document.querySelectorAll('.stop').forEach(li => {
+    const day = DAYS.find(d => d.id === li.dataset.day);
+    const range = key === day.id ? stopRange(day, +li.dataset.i) : null;
+    const active = Boolean(range) && minutes >= range[0] && minutes < range[1];
+    li.classList.toggle('now', active);
+    if (active) current = li;
+  });
+  return current;
+}
+
+/* ---------- tabs ---------- */
+const tabs = Array.from(document.querySelectorAll('.tab'));
+const prepSection = document.getElementById('prep');
+const daySections = Array.from(document.querySelectorAll('.day'));
+const VIEWS = ['all', 'd1', 'd2', 'd3', 'prep'];
+
+function selectView(view){
+  tabs.forEach(t => t.setAttribute('aria-selected', String(t.dataset.view === view)));
+  const isPrep = view === 'prep';
+  prepSection.hidden = !isPrep;
+  weatherEl.hidden = isPrep;
+  daySections.forEach(sec => {
+    sec.hidden = isPrep || !(view === 'all' || sec.dataset.day === view);
+  });
+  if (history.replaceState) history.replaceState(null, '', view === 'all' ? location.pathname : '#' + view);
+  window.scrollTo({top: 0, behavior: 'auto'});
+}
+tabs.forEach(t => t.addEventListener('click', () => selectView(t.dataset.view)));
+
+(function initView(){
+  const today = todayKey();
+  if (today) document.querySelector(`.tab[data-view="${today}"] .dot-today`).hidden = false;
+  const hash = location.hash.replace('#', '');
+  if (VIEWS.includes(hash)) { selectView(hash); markNow(); return; }
+  if (!today) { markNow(); return; }
+  selectView(today);
+  const current = markNow();
+  if (current) current.scrollIntoView({block: 'center'});
+})();
+setInterval(markNow, 60000);
+
+/* ---------- checklist ---------- */
+const ITEMS = [
+  {t:'36개월 미만 무료 증빙 (등본·가족관계증명서, 사진도)', s:'둘째(31개월) — 4일 스카이캡슐, 5일 케이블카, 6일 스파 모두 필요'},
+  {t:'스카이캡슐 모바일 탑승권 알림톡 확인', s:'12/4 17:30~18:00 입장'},
+  {t:'케이블카 온라인 예매 (12/4 밤까지)', s:'NOL에서 사전예매 — 당일 구매·당일 사용 불가'},
+  {t:'버스표 살 카드 (30,000원)', s:'2층버스 어른 1장 + 소인 1장, 현장 구매'},
+  {t:'물·간식', s:'2층버스 약 65분, 버스 안에 화장실 없음'},
+  {t:'아이들 겉옷·모자', s:'밤바다 바람이 차가워요'},
+  {t:'기저귀·물티슈', s:''},
+  {t:'여벌 내복', s:'비 오고 바람 불어 젖기 쉬워요. 아이들 2벌씩'},
+  {t:'아기 순한 워시·로션', s:'숙소 씻길 때 쓸 것. 스파에도 작은 통에 덜어 가요'},
+  {t:'수영복 · 아쿠아슈즈', s:'스파해수랑 노천탕에 들어갈 때만'},
+  {t:'휴대폰 충전', s:'탑승권·지도 모두 휴대폰으로 봐요'}
+];
+
+const STORE_KEY = 'busan-trip-2026-chk-v2';
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch(e) { saved = {}; }
+
+const chkEl = document.getElementById('chk');
+const doneEl = document.getElementById('doneCount');
+
+function updateDoneCount(){
+  const done = ITEMS.filter((_, i) => saved[i]).length;
+  doneEl.textContent = done ? `${done}/${ITEMS.length} 완료` : '';
+}
+function paintChecklist(){
+  chkEl.innerHTML = ITEMS.map((item, i) => `
+    <li><label>
+      <input type="checkbox" data-i="${i}" ${saved[i] ? 'checked' : ''}>
+      <span>${item.t}${item.s ? `<small>${item.s}</small>` : ''}</span>
+    </label></li>`).join('');
+  updateDoneCount();
+}
+
+chkEl.addEventListener('change', e => {
+  const index = e.target.dataset.i;
+  if (index === undefined) return;
+  saved[index] = e.target.checked;
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(saved)); } catch(err) {}
+  updateDoneCount();
+});
+
+document.getElementById('reset').addEventListener('click', () => {
+  saved = {};
+  try { localStorage.removeItem(STORE_KEY); } catch(err) {}
+  paintChecklist();
+});
+
+paintChecklist();
+
+/* ---------- copy message ---------- */
+document.getElementById('copy').addEventListener('click', async () => {
+  const status = document.getElementById('copied');
+  try {
+    await navigator.clipboard.writeText(document.getElementById('msg').textContent);
+    status.textContent = '복사했어요';
+  } catch(e) {
+    status.textContent = '복사가 안 돼요. 메시지를 길게 눌러 복사해 주세요';
+  }
+});
 </script>
 </body>
 </html>
