@@ -316,6 +316,7 @@ footer p{margin:0 0 4px}
 
     <div class="bcard">
       <h3>🎟️ 표와 돈</h3>
+      <div class="price-row"><span>SRT 수서 10:50 → 부산 13:26<small>4호차 4B · 5A · 5B</small></span><b>예매 완료</b></div>
       <div class="price-row"><span>스카이캡슐 2인 탑승권<small>예매 완료, 31개월 아이는 무료</small></span><b>50,000원</b></div>
       <div class="price-row"><span>2층버스 어른 1장<small>현장에서 구매</small></span><b>20,000원</b></div>
       <div class="price-row"><span>2층버스 소인 1장<small>48개월 미만 무료는 보호자 1명당 1명</small></span><b>10,000원</b></div>
@@ -388,7 +389,10 @@ const DAYS = [
     weather:{icon:'☀️', label:'맑음', temp:'11~15°C', note:'비 소식 없음 · 해 지면 바닷바람 차가움', cls:'sun'},
     intro:'d1-intro',
     stops:[
-      {t:'13:30', e:'13:40', title:'부산역 도착', place:'KTX 부산역',
+      {t:'10:50', e:'13:26', tag:'SRT', title:'수서역 출발', place:'수서역 → 부산역 · 4호차',
+       note:'좌석 4호차 4B · 5A · 5B. 13:26 부산역 도착이에요.',
+       chips:['4호차','4B · 5A · 5B','13:26 도착'], kid:'기차 타고 부산으로 출발!'},
+      {t:'13:26', e:'13:40', title:'부산역 도착', place:'부산역',
        note:'기차에서 내리면 화장실부터 들러요.', kid:'칙칙폭폭, 부산에 왔다!'},
       {t:'13:40', e:'14:35', title:'부산역 앞에서 점심', place:'정짓간 부산역점 · 신창국밥 부산역점',
        note:'정짓간(유아의자 있음)이나 신창국밥. 국밥에 밥 말아서 나눠 먹어요. 물과 간식도 여기서 사요.',
